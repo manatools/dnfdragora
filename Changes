@@ -1,3 +1,9 @@
+202T-XX-YY v. 2.99.7
+--------------------
+- tray left-click used to update enqueued any click to launch dnfdragora for update. Now run once.
+- when dnfdragora hangs on closure for any reasons dnfdragora-updater cannot exit. Now it closes 
+  dnfdragora and shutdown dnfdragora-updater to avoid to kill applications.
+
 2026-11-28 v. 2.99.6
 --------------------
 - provide a plugin management to get available updates from other applications (e.g. manapak)

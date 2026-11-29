@@ -635,3 +635,179 @@ def test_refresh_dnf_action_uses_parenthesized_count_and_icon():
     assert upd._tray_update_action.text == 'Update (6)'
     assert upd._tray_update_action.icon == 'icon:dnfdragora'
     assert upd._tray_open_action.icon == 'icon:dnfdragora'
+
+
+def test_tray_left_click_coalesces_multiple_triggers_into_single_launch():
+    upd = object.__new__(Updater)
+    upd._Updater__dnf_provider_enabled = True
+    upd._Updater__has_updates = True
+    upd._Updater__dialog_launch_pending = False
+    upd._Updater__dialog_open = False
+    upd._Updater__main_gui = None
+    upd._Updater__suppress_context_menu_once = False
+
+    scheduled = []
+    run_update_calls = []
+    upd._Updater__run_update = lambda: run_update_calls.append('called')
+
+    original_single_shot = updater_module.QTimer.singleShot
+    updater_module.QTimer.singleShot = staticmethod(
+        lambda _msec, callback: scheduled.append(callback)
+    )
+    try:
+        trigger_reason = updater_module.QSystemTrayIcon.ActivationReason.Trigger
+        upd._Updater__on_tray_activated(trigger_reason)
+        upd._Updater__on_tray_activated(trigger_reason)
+        upd._Updater__on_tray_activated(trigger_reason)
+
+        assert len(scheduled) == 1
+        assert upd._Updater__dialog_launch_pending is True
+
+        scheduled[0]()
+    finally:
+        updater_module.QTimer.singleShot = original_single_shot
+
+    assert run_update_calls == ['called']
+    assert upd._Updater__dialog_launch_pending is False
+
+
+def test_tray_coalescing_flag_is_cleared_when_launch_raises():
+    upd = object.__new__(Updater)
+    upd._Updater__dialog_launch_pending = True
+    upd._Updater__run_update = lambda: (_ for _ in ()).throw(RuntimeError("boom"))
+
+    try:
+        upd._Updater__run_update_from_tray()
+    except RuntimeError:
+        pass
+
+    assert upd._Updater__dialog_launch_pending is False
+
+
+def test_shutdown_clears_stale_main_gui_reference_and_quits():
+    upd = object.__new__(Updater)
+    upd._Updater__main_gui = types.SimpleNamespace(running=False, loop_has_finished=True)
+    upd._Updater__dialog_launch_pending = True
+    upd._Updater__shutdown_dialog_attempts = 0
+    upd._Updater__running = True
+    upd._Updater__updater = None
+    upd._Updater__scheduler = None
+    upd._Updater__backend = None
+    upd._Updater__set_tray_visible = lambda *_args, **_kwargs: None
+    upd._tray = None
+
+    poll_stops = []
+    quits = []
+    upd._poll_timer = types.SimpleNamespace(stop=lambda: poll_stops.append(True))
+    upd._app = types.SimpleNamespace(quit=lambda: quits.append(True))
+
+    upd._Updater__shutdown()
+
+    assert upd._Updater__main_gui is None
+    assert upd._Updater__dialog_launch_pending is False
+    assert upd._Updater__running is False
+    assert poll_stops == [True]
+    assert quits == [True]
+
+
+def test_shutdown_requests_quit_and_defers_when_main_gui_is_running():
+    upd = object.__new__(Updater)
+    quit_calls = []
+    upd._Updater__main_gui = types.SimpleNamespace(
+        running=True,
+        loop_has_finished=False,
+        quit=lambda: quit_calls.append(True),
+    )
+    upd._Updater__dialog_launch_pending = False
+    upd._Updater__shutdown_dialog_attempts = 0
+    upd._Updater__running = True
+    upd._Updater__updater = None
+    upd._Updater__scheduler = None
+    upd._Updater__backend = None
+    upd._Updater__set_tray_visible = lambda *_args, **_kwargs: None
+    upd._tray = None
+    upd._poll_timer = types.SimpleNamespace(stop=lambda: (_ for _ in ()).throw(AssertionError("stop should not run")))
+    upd._app = types.SimpleNamespace(quit=lambda: (_ for _ in ()).throw(AssertionError("quit should not run")))
+
+    scheduled = []
+    original_single_shot = updater_module.QTimer.singleShot
+    updater_module.QTimer.singleShot = staticmethod(
+        lambda msec, callback: scheduled.append((msec, callback))
+    )
+    try:
+        upd._Updater__shutdown()
+    finally:
+        updater_module.QTimer.singleShot = original_single_shot
+
+    assert quit_calls == [True]
+    assert upd._Updater__shutdown_dialog_attempts == 1
+    assert len(scheduled) == 1
+    assert scheduled[0][0] == Updater.SHUTDOWN_DIALOG_RETRY_MS
+    assert callable(scheduled[0][1])
+
+    assert upd._Updater__running is True
+
+
+def test_deferred_shutdown_finishes_after_main_gui_stops():
+    running_state = {'running': True, 'loop_has_finished': False}
+
+    def _quit():
+        running_state['running'] = False
+        running_state['loop_has_finished'] = True
+
+    class MainGui:
+        @property
+        def running(self):
+            return running_state['running']
+
+        @property
+        def loop_has_finished(self):
+            return running_state['loop_has_finished']
+
+        def quit(self):
+            _quit()
+
+    upd = object.__new__(Updater)
+    upd._Updater__main_gui = MainGui()
+    upd._Updater__dialog_launch_pending = False
+    upd._Updater__shutdown_dialog_attempts = 0
+    upd._Updater__running = True
+    upd._Updater__updater = None
+    upd._Updater__scheduler = None
+    upd._Updater__backend = None
+    upd._Updater__set_tray_visible = lambda *_args, **_kwargs: None
+    upd._tray = None
+
+    poll_stops = []
+    quits = []
+    upd._poll_timer = types.SimpleNamespace(stop=lambda: poll_stops.append(True))
+    upd._app = types.SimpleNamespace(quit=lambda: quits.append(True))
+
+    scheduled = []
+    original_single_shot = updater_module.QTimer.singleShot
+    updater_module.QTimer.singleShot = staticmethod(
+        lambda _msec, callback: scheduled.append(callback)
+    )
+    try:
+        upd._Updater__shutdown()
+        assert len(scheduled) == 1
+        scheduled[0]()
+    finally:
+        updater_module.QTimer.singleShot = original_single_shot
+
+    assert upd._Updater__main_gui is None
+    assert upd._Updater__running is False
+    assert upd._Updater__shutdown_dialog_attempts == 0
+    assert poll_stops == [True]
+    assert quits == [True]
+
+
+def test_menu_actions_delegate_to_expected_dialog_modes():
+    upd = object.__new__(Updater)
+    dialog_args = []
+    upd._Updater__run_dialog = lambda args: dialog_args.append(args)
+
+    upd._Updater__run_dnfdragora()
+    upd._Updater__run_update()
+
+    assert dialog_args == [{}, {'update_only': True}]
