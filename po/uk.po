@@ -1,29 +1,26 @@
-# SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
-# Yuri Chornoivan <yurchor@ukr.net>, 2026
+# SPDX-FileCopyrightText: 2026 Yuri Chornoivan <yurchor@ukr.net>
 #
-#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-22 19:18+0100\n"
-"PO-Revision-Date: 2017-01-09 12:17+0000\n"
-"Last-Translator: Yuri Chornoivan <yurchor@ukr.net>, 2026\n"
-"Language-Team: Ukrainian (https://app.transifex.com/MageiaLinux/teams/9361/"
-"uk/)\n"
+"PO-Revision-Date: 2026-11-30 08:06+0200\n"
+"Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
+"Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != "
-"11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % "
-"100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || "
-"(n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
+"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != 11 "
+"? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > "
+"14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || (n % 100"
+" >=11 && n % 100 <=14 )) ? 2: 3);\n"
+"X-Generator: Lokalize 25.12.1\n"
 
 #: bin/dnfdragora:25 bin/dnfdragora-updater:22
 #, python-format
@@ -2848,7 +2845,8 @@ msgstr ""
 "виконання під час перезавантаження системи за допомогою dnf5daemon.<br><br>"
 
 #: dnfdragora/helpinfo.py:341
-msgid "Open the dialog from the menu bar: <b>Actions → System upgrade</b>.<br>"
+msgid ""
+"Open the dialog from the menu bar: <b>Actions → System upgrade</b>.<br>"
 msgstr "Відкриття вікна з панелі меню: <b>Дії → Оновлення системи</b>.<br>"
 
 #: dnfdragora/helpinfo.py:342
@@ -3502,7 +3500,7 @@ msgstr "Налаштування користувача"
 
 #: dnfdragora/ui.py:763
 msgid "E&xtra"
-msgstr ""
+msgstr "Д&одатково"
 
 #: dnfdragora/ui.py:778
 msgid "&Help"
@@ -3566,22 +3564,22 @@ msgstr "Си&нхронізувати дистрибутив"
 
 #: dnfdragora/ui.py:1867 dnfdragora/ui.py:1890 dnfdragora/ui.py:1910
 msgid "Plugin Error"
-msgstr ""
+msgstr "Помилка додатка"
 
 #: dnfdragora/ui.py:1868
 #, python-brace-format
 msgid "Failed to load plugin {0}"
-msgstr ""
+msgstr "Не вдалося завантажити додаток {0}"
 
 #: dnfdragora/ui.py:1891
 #, python-brace-format
 msgid "Plugin {0} dialog missing run() method"
-msgstr ""
+msgstr "У коді діалогового вікна додатка {0} немає методу run()"
 
 #: dnfdragora/ui.py:1911
 #, python-brace-format
 msgid "Error running plugin {0}: {1}"
-msgstr ""
+msgstr "Помилка під час спроби запустити додаток {0}: {1}"
 
 #: dnfdragora/ui.py:2038
 #, python-format
@@ -3638,12 +3636,12 @@ msgstr "Не вдалося оновити систему: %s"
 
 #: dnfdragora/ui.py:2493
 msgid "Unknown transaction error"
-msgstr ""
+msgstr "Невідома помилка під час операції"
 
 #: dnfdragora/ui.py:2504
 #, python-format
 msgid "Transaction aborted: %(err)s"
-msgstr ""
+msgstr "Операцію перервано: %(err)s"
 
 #: dnfdragora/ui.py:2509 dnfdragora/ui.py:3359
 #, python-format
@@ -3736,7 +3734,8 @@ msgstr "Невідомий"
 
 #: dnfdragora/ui.py:3010
 #, python-format
-msgid "Start downloading [%(count_files)d] - file %(id)s - %(description)s ..."
+msgid ""
+"Start downloading [%(count_files)d] - file %(id)s - %(description)s ..."
 msgstr ""
 "Розпочато отримання [%(count_files)d] - файл %(id)s - %(description)s ..."
 
@@ -3810,7 +3809,7 @@ msgstr "Помилка dnfdragora-updater"
 #: dnfdragora/updater.py:580
 #, python-format
 msgid "%d updates available"
-msgstr ""
+msgstr "Доступно %d оновлень"
 
 #: dnfdragora/updater.py:593
 #, python-format
@@ -3823,12 +3822,12 @@ msgstr "Немає доступних оновлень"
 
 #: dnfdragora/updater.py:729
 msgid "Extra plugins"
-msgstr ""
+msgstr "Додаткові додатки"
 
 #: dnfdragora/updater.py:813
 #, python-format
 msgid "Error running plugin: %s"
-msgstr ""
+msgstr "Помилка під час спроби запустити додаток: %s"
 
 #: dnfdragora/updater.py:983
 msgid "Error launching dnfdragora dialog"
