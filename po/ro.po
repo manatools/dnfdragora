@@ -5,7 +5,7 @@
 #
 # Translators:
 # 3d5ab56b1b83fefceeab671c39a98a6d_999ae54, 2017
-# Florin Cătălin RUSSEN <cfrussen@yahoo.co.uk>, 2022
+# Florin Cătălin RUSSEN <cfrussen@yahoo.co.uk>, 2026
 # Yuri Chornoivan <yurchor@ukr.net>, 2026
 # Aurelian R, 2026
 #
@@ -2999,67 +2999,67 @@ msgstr ""
 
 #: dnfdragora/progress_ui.py:110
 msgid "Download start"
-msgstr ""
+msgstr "Începerea descărcării"
 
 #: dnfdragora/progress_ui.py:111
 msgid "Downloaded"
-msgstr ""
+msgstr "Descărcat"
 
 #: dnfdragora/progress_ui.py:112
 msgid "Already cached"
-msgstr ""
+msgstr "Deja în cache"
 
 #: dnfdragora/progress_ui.py:113
 msgid "Download error"
-msgstr ""
+msgstr "Eroare la descărcare"
 
 #: dnfdragora/progress_ui.py:114
 msgid "Verify"
-msgstr ""
+msgstr "Verifică"
 
 #: dnfdragora/progress_ui.py:115
 msgid "Prepare"
-msgstr ""
+msgstr "Pregătire"
 
 #: dnfdragora/progress_ui.py:116
 msgid "Package"
-msgstr ""
+msgstr "Pachet"
 
 #: dnfdragora/progress_ui.py:117 dnfdragora/progress_ui.py:543
 msgid "Install"
-msgstr ""
+msgstr "Instalează"
 
 #: dnfdragora/progress_ui.py:119 dnfdragora/progress_ui.py:544
 msgid "Upgrade"
-msgstr ""
+msgstr "Actualizare"
 
 #: dnfdragora/progress_ui.py:120
 msgid "Upgraded"
-msgstr ""
+msgstr "Actualizat"
 
 #: dnfdragora/progress_ui.py:121 dnfdragora/progress_ui.py:547
 msgid "Remove"
-msgstr ""
+msgstr "Înlătură"
 
 #: dnfdragora/progress_ui.py:122
 msgid "Removed"
-msgstr ""
+msgstr "Înlăturat"
 
 #: dnfdragora/progress_ui.py:123
 msgid "Scriptlet"
-msgstr ""
+msgstr "Scriptlet"
 
 #: dnfdragora/progress_ui.py:124
 msgid "Scriptlet done"
-msgstr ""
+msgstr "Scriptlet finalizat"
 
 #: dnfdragora/progress_ui.py:125
 msgid "Scriptlet error"
-msgstr ""
+msgstr "Eroare scriptlet"
 
 #: dnfdragora/progress_ui.py:126
 msgid "Completed"
-msgstr ""
+msgstr "Finalizat"
 
 #: dnfdragora/progress_ui.py:201
 msgid "Transaction completed successfully"
@@ -3135,17 +3135,17 @@ msgstr "Descărcare: %(d)s"
 #: dnfdragora/progress_ui.py:311
 #, python-format
 msgid "%(desc)s  completed"
-msgstr ""
+msgstr "%(desc)s finalizat"
 
 #: dnfdragora/progress_ui.py:313
 #, python-format
 msgid "%(desc)s  already cached"
-msgstr ""
+msgstr "%(desc)s deja în cache"
 
 #: dnfdragora/progress_ui.py:316
 #, python-format
 msgid "%(desc)s  failed: %(err)s"
-msgstr ""
+msgstr "%(desc)s eșuat: %(err)s"
 
 #: dnfdragora/progress_ui.py:325
 #, python-format
@@ -3173,12 +3173,12 @@ msgstr "Procesare: %(n)s"
 #: dnfdragora/progress_ui.py:362
 #, python-format
 msgid "%(action)s: %(nevra)s"
-msgstr ""
+msgstr "%(action)s: %(nevra)s"
 
 #: dnfdragora/progress_ui.py:383
 #, python-format
 msgid "%(nevra)s  [%(kind)s]"
-msgstr ""
+msgstr "%(nevra)s  [%(kind)s]"
 
 #: dnfdragora/progress_ui.py:388
 #, python-format
@@ -3188,12 +3188,12 @@ msgstr "Scriptlet: %(n)s  [%(t)s]"
 #: dnfdragora/progress_ui.py:394 dnfdragora/progress_ui.py:401
 #, python-format
 msgid "%(nevra)s  [%(kind)s]  %(status)s"
-msgstr ""
+msgstr "%(nevra)s  [%(kind)s]  %(status)s"
 
 #: dnfdragora/progress_ui.py:410
 #, python-format
 msgid "%(nevra)s  [%(kind)s]  failed: %(status)s"
-msgstr ""
+msgstr "%(nevra)s  [%(kind)s]  eșuat: %(status)s"
 
 #: dnfdragora/progress_ui.py:440
 msgid "Transaction in progress…"
@@ -3209,7 +3209,7 @@ msgstr "Curent:"
 
 #: dnfdragora/progress_ui.py:461
 msgid "Show transaction log"
-msgstr ""
+msgstr "Afișați jurnalul de tranzacții"
 
 #: dnfdragora/progress_ui.py:466
 msgid "Transaction log"
@@ -3225,12 +3225,12 @@ msgstr "&Salvați jurnalul…"
 
 #: dnfdragora/progress_ui.py:494
 msgid "Info"
-msgstr ""
+msgstr "Informații"
 
 #: dnfdragora/progress_ui.py:495
 #, python-format
 msgid "[%(time)s] [%(phase)s] %(text)s"
-msgstr ""
+msgstr "[%(time)s] [%(phase)s] %(text)s"
 
 #: dnfdragora/progress_ui.py:515
 msgid "Completed ✓"
@@ -3250,77 +3250,77 @@ msgstr "Terminat"
 
 #: dnfdragora/progress_ui.py:548
 msgid "Cleanup"
-msgstr ""
+msgstr "Curăță"
 
 #: dnfdragora/progress_ui.py:549
 msgid "Replaced"
-msgstr ""
+msgstr "Înlocuit"
 
 #: dnfdragora/progress_ui.py:559
 msgid "Pre script"
-msgstr ""
+msgstr "Pre-script"
 
 #: dnfdragora/progress_ui.py:560
 msgid "Post script"
-msgstr ""
+msgstr "Post-script"
 
 #: dnfdragora/progress_ui.py:561
 msgid "Pre-install script"
-msgstr ""
+msgstr "Script de preinstalare"
 
 #: dnfdragora/progress_ui.py:562
 msgid "Post-install script"
-msgstr ""
+msgstr "Script post-instalare"
 
 #: dnfdragora/progress_ui.py:563
 msgid "Pre-uninstall script"
-msgstr ""
+msgstr "Script de pre-dezinstalare"
 
 #: dnfdragora/progress_ui.py:564
 msgid "Post-uninstall script"
-msgstr ""
+msgstr "Script post-dezinstalare"
 
 #: dnfdragora/progress_ui.py:565
 msgid "Pre-transaction script"
-msgstr ""
+msgstr "Script pre-tranzacție"
 
 #: dnfdragora/progress_ui.py:566
 msgid "Post-transaction script"
-msgstr ""
+msgstr "Script post-tranzacție"
 
 #: dnfdragora/progress_ui.py:567
 msgid "Install trigger"
-msgstr ""
+msgstr "Instalați declanșatorul"
 
 #: dnfdragora/progress_ui.py:568
 msgid "Uninstall trigger"
-msgstr ""
+msgstr "Declanșatorul de dezinstalare"
 
 #: dnfdragora/progress_ui.py:569
 msgid "Post-uninstall trigger"
-msgstr ""
+msgstr "Declanșatorul de post-dezinstalare"
 
 #: dnfdragora/progress_ui.py:570
 msgid "Verification script"
-msgstr ""
+msgstr "Script de verificare"
 
 #: dnfdragora/progress_ui.py:575
 #, python-format
 msgid "Unknown scriptlet (%(token)s)"
-msgstr ""
+msgstr "Scriptlet necunoscut (%(token)s)"
 
 #: dnfdragora/progress_ui.py:576
 msgid "Unknown scriptlet"
-msgstr ""
+msgstr "Scriptlet necunoscut"
 
 #: dnfdragora/progress_ui.py:582
 msgid "completed successfully"
-msgstr ""
+msgstr "finalizat cu succes"
 
 #: dnfdragora/progress_ui.py:583
 #, python-format
 msgid "failed with exit code %(code)s"
-msgstr ""
+msgstr "eșuat cu cod de ieșire %(code)s"
 
 #: dnfdragora/progress_ui.py:665
 msgid "Save transaction log"
@@ -3329,12 +3329,12 @@ msgstr "Salvați jurnalul de tranzacții"
 #: dnfdragora/progress_ui.py:674
 #, python-format
 msgid "Log saved to %(path)s"
-msgstr ""
+msgstr "Jurnal salvat în %(path)s"
 
 #: dnfdragora/progress_ui.py:677
 #, python-format
 msgid "Saving log failed: %(err)s"
-msgstr ""
+msgstr "Salvarea jurnalului a eșuat:%(err)s"
 
 #: dnfdragora/ui.py:237
 msgid "No transaction found"
@@ -3531,7 +3531,7 @@ msgstr "Preferințe utilizator"
 
 #: dnfdragora/ui.py:763
 msgid "E&xtra"
-msgstr ""
+msgstr "Su&plimentar"
 
 #: dnfdragora/ui.py:778
 msgid "&Help"
@@ -3595,22 +3595,22 @@ msgstr "&Sincronizare distribuție"
 
 #: dnfdragora/ui.py:1867 dnfdragora/ui.py:1890 dnfdragora/ui.py:1910
 msgid "Plugin Error"
-msgstr ""
+msgstr "Eroare de plugin"
 
 #: dnfdragora/ui.py:1868
 #, python-brace-format
 msgid "Failed to load plugin {0}"
-msgstr ""
+msgstr "Încărcarea pluginului {0} a eșuat"
 
 #: dnfdragora/ui.py:1891
 #, python-brace-format
 msgid "Plugin {0} dialog missing run() method"
-msgstr ""
+msgstr "Dialogului pluginului {0} îi lipsește metoda run()"
 
 #: dnfdragora/ui.py:1911
 #, python-brace-format
 msgid "Error running plugin {0}: {1}"
-msgstr ""
+msgstr "Eroare la rularea pluginului {0}: {1}"
 
 #: dnfdragora/ui.py:2038
 #, python-format
@@ -3669,12 +3669,12 @@ msgstr "Actualizarea sistemului a eșuat:%s"
 
 #: dnfdragora/ui.py:2493
 msgid "Unknown transaction error"
-msgstr ""
+msgstr "Eroare de tranzacție necunoscută"
 
 #: dnfdragora/ui.py:2504
 #, python-format
 msgid "Transaction aborted: %(err)s"
-msgstr ""
+msgstr "Tranzacție abandonată: %(err)s"
 
 #: dnfdragora/ui.py:2509 dnfdragora/ui.py:3359
 #, python-format
@@ -3840,7 +3840,7 @@ msgstr "eșec actualizare dnfdragora"
 #: dnfdragora/updater.py:580
 #, python-format
 msgid "%d updates available"
-msgstr ""
+msgstr "%d actualizări disponibile"
 
 #: dnfdragora/updater.py:593
 #, python-format
@@ -3853,12 +3853,12 @@ msgstr "Nu sunt disponibile actualizări"
 
 #: dnfdragora/updater.py:729
 msgid "Extra plugins"
-msgstr ""
+msgstr "Pluginuri suplimentare"
 
 #: dnfdragora/updater.py:813
 #, python-format
 msgid "Error running plugin: %s"
-msgstr ""
+msgstr "Eroare la rularea pluginului: %s"
 
 #: dnfdragora/updater.py:983
 msgid "Error launching dnfdragora dialog"
@@ -3913,7 +3913,3 @@ msgstr ""
 #: share/metainfo/org.mageia.dnfdragora.metainfo.xml:26
 msgid "Main window"
 msgstr "Fereastra principală"
-
-#, python-format
-#~ msgid "%d updates available."
-#~ msgstr "%d actualizări disponibile."
