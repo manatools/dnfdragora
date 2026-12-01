@@ -6,13 +6,12 @@
 # Translators:
 # Filip Komar <filip.komar@guest.arnes.si>, 2017
 # 9d2429286e4b6db037855ee18ff950ea_21b1117 <e234ccd2dcb0d5482e17780be633a729_130514>, 2017
-# William Moreno <williamjmorenor@gmail.com>, 2018
 # Egoitz Rodriguez <egoitzro@gmail.com>, 2020
-# Jose Manuel López <joselp@e.email>, 2020
-# seacat <seacat.linux@gmail.com>, 2026
 # Miguel, 2026
 # Yuri Chornoivan <yurchor@ukr.net>, 2026
 # José Alberto Valle Cid <j.alberto.vc@gmail.com>, 2026
+# seacat <seacat.linux@gmail.com>, 2026
+# Jose Manuel López <joselp@e.email>, 2026
 #
 #, fuzzy
 msgid ""
@@ -21,7 +20,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-22 19:18+0100\n"
 "PO-Revision-Date: 2017-01-09 12:17+0000\n"
-"Last-Translator: José Alberto Valle Cid <j.alberto.vc@gmail.com>, 2026\n"
+"Last-Translator: Jose Manuel López <joselp@e.email>, 2026\n"
 "Language-Team: Spanish (https://app.transifex.com/MageiaLinux/teams/9361/"
 "es/)\n"
 "Language: es\n"
@@ -686,7 +685,7 @@ msgstr "Cerrar dialogo sin cambiar el estado de la transacción sin conexión"
 
 #: dnfdragora/dialogs.py:774
 msgid "No"
-msgstr ""
+msgstr "No"
 
 #: dnfdragora/dialogs.py:774
 msgid "Pending"
@@ -2086,7 +2085,7 @@ msgstr ""
 #: dnfdragora/helpinfo.py:286 dnfdragora/helpinfo.py:294
 #: dnfdragora/helpinfo.py:301
 msgid "<ul>"
-msgstr ""
+msgstr "<ul>"
 
 #: dnfdragora/helpinfo.py:106
 msgid ""
@@ -2114,7 +2113,7 @@ msgstr ""
 #: dnfdragora/helpinfo.py:291 dnfdragora/helpinfo.py:298
 #: dnfdragora/helpinfo.py:308
 msgid "</ul>"
-msgstr ""
+msgstr "</ul>"
 
 #: dnfdragora/helpinfo.py:110
 msgid ""
@@ -3022,7 +3021,7 @@ msgstr "Eliminado"
 
 #: dnfdragora/progress_ui.py:123
 msgid "Scriptlet"
-msgstr ""
+msgstr "Scriptlet"
 
 #: dnfdragora/progress_ui.py:124
 msgid "Scriptlet done"
@@ -3144,12 +3143,12 @@ msgstr "Procesando: %(n)s"
 #: dnfdragora/progress_ui.py:362
 #, python-format
 msgid "%(action)s: %(nevra)s"
-msgstr ""
+msgstr "%(action)s: %(nevra)s"
 
 #: dnfdragora/progress_ui.py:383
 #, python-format
 msgid "%(nevra)s  [%(kind)s]"
-msgstr ""
+msgstr "%(nevra)s  [%(kind)s]"
 
 #: dnfdragora/progress_ui.py:388
 #, python-format
@@ -3159,7 +3158,7 @@ msgstr "Scriptlet: %(n)s  [%(t)s]"
 #: dnfdragora/progress_ui.py:394 dnfdragora/progress_ui.py:401
 #, python-format
 msgid "%(nevra)s  [%(kind)s]  %(status)s"
-msgstr ""
+msgstr "%(nevra)s  [%(kind)s]  %(status)s"
 
 #: dnfdragora/progress_ui.py:410
 #, python-format
@@ -3201,7 +3200,7 @@ msgstr "Información"
 #: dnfdragora/progress_ui.py:495
 #, python-format
 msgid "[%(time)s] [%(phase)s] %(text)s"
-msgstr ""
+msgstr "[%(time)s] [%(phase)s] %(text)s"
 
 #: dnfdragora/progress_ui.py:515
 msgid "Completed ✓"
@@ -3261,15 +3260,15 @@ msgstr "script Post-transaction"
 
 #: dnfdragora/progress_ui.py:567
 msgid "Install trigger"
-msgstr ""
+msgstr "Instalar disparador"
 
 #: dnfdragora/progress_ui.py:568
 msgid "Uninstall trigger"
-msgstr ""
+msgstr "Desinstalar disparador"
 
 #: dnfdragora/progress_ui.py:569
 msgid "Post-uninstall trigger"
-msgstr ""
+msgstr "Disparador posterior a la desinstalación"
 
 #: dnfdragora/progress_ui.py:570
 msgid "Verification script"
@@ -3502,7 +3501,7 @@ msgstr "Preferencias de usuario"
 
 #: dnfdragora/ui.py:763
 msgid "E&xtra"
-msgstr ""
+msgstr "E&xtra"
 
 #: dnfdragora/ui.py:778
 msgid "&Help"
@@ -3566,22 +3565,23 @@ msgstr "&Sincronizar Distro"
 
 #: dnfdragora/ui.py:1867 dnfdragora/ui.py:1890 dnfdragora/ui.py:1910
 msgid "Plugin Error"
-msgstr ""
+msgstr "Error de complemento"
 
 #: dnfdragora/ui.py:1868
 #, python-brace-format
 msgid "Failed to load plugin {0}"
-msgstr ""
+msgstr "Fallo al cargar el complemento {0}"
 
 #: dnfdragora/ui.py:1891
 #, python-brace-format
 msgid "Plugin {0} dialog missing run() method"
 msgstr ""
+"Al complemento {0} le falta el método ejecutar() en el cuadro de diálogo"
 
 #: dnfdragora/ui.py:1911
 #, python-brace-format
 msgid "Error running plugin {0}: {1}"
-msgstr ""
+msgstr "Error al ejecutar el complemento {0}: {1}"
 
 #: dnfdragora/ui.py:2038
 #, python-format
@@ -3638,12 +3638,12 @@ msgstr "Fallo al migrar sistema: %s"
 
 #: dnfdragora/ui.py:2493
 msgid "Unknown transaction error"
-msgstr ""
+msgstr "Error desconocido en la transacción"
 
 #: dnfdragora/ui.py:2504
 #, python-format
 msgid "Transaction aborted: %(err)s"
-msgstr ""
+msgstr "Transacción abortada: %(err)s"
 
 #: dnfdragora/ui.py:2509 dnfdragora/ui.py:3359
 #, python-format
@@ -3806,7 +3806,7 @@ msgstr "Fallo de dnfdragora-updater"
 #: dnfdragora/updater.py:580
 #, python-format
 msgid "%d updates available"
-msgstr ""
+msgstr "%d actualizaciones disponibles"
 
 #: dnfdragora/updater.py:593
 #, python-format
@@ -3819,12 +3819,12 @@ msgstr "Sin actualizaciones pendientes"
 
 #: dnfdragora/updater.py:729
 msgid "Extra plugins"
-msgstr ""
+msgstr "Complementos extra"
 
 #: dnfdragora/updater.py:813
 #, python-format
 msgid "Error running plugin: %s"
-msgstr ""
+msgstr "Error al ejecutar el complemento: %s"
 
 #: dnfdragora/updater.py:983
 msgid "Error launching dnfdragora dialog"
@@ -3878,7 +3878,3 @@ msgstr ""
 #: share/metainfo/org.mageia.dnfdragora.metainfo.xml:26
 msgid "Main window"
 msgstr "Ventana principal"
-
-#, python-format
-#~ msgid "%d updates available."
-#~ msgstr "%d actualizaciones disponibles."
