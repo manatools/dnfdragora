@@ -1824,21 +1824,28 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
 
         return rebuild_package_list
 
-    def _main_window_closed(self):
-      """Return True if the main window was closed without a CancelEvent.
+    def _window_closed(self, dialog):
+      """Return True if the given dialog window was closed without a CancelEvent.
 
-      The AUI Qt backend keeps a single pending event that waitForEvent()
-      resets on entry, so a window-manager close ('X') delivered while this
-      loop is busy outside waitForEvent() (typically during the initial
-      package caching, when the polling timeout is very short) closes the
-      window but never reaches handleevent(). Without this check the loop
-      would keep running with no window, and dnfdragora-updater would
-      consider dnfdragora still running forever.
+      Fallback for python-manatools releases up to 0.99.3. There the AUI
+      dialogs keep a single pending event that waitForEvent() resets on entry,
+      so a window-manager close ('X') delivered while this loop is busy outside
+      waitForEvent() (typically during the initial package caching, when the
+      polling timeout is very short) closes the window but never reaches
+      handleevent(). The loop would then keep running with no window, and
+      dnfdragora-updater would consider dnfdragora still running forever.
+      Later python-manatools deliver the CancelEvent on the next
+      waitForEvent(), and this check never triggers; it can be removed once
+      such a release is required.
+
+      Only the Qt backend is covered: the test relies on the isVisible() of
+      the backend widget, read through the private _backend_widget because
+      isOpen() stays True after the close on the affected releases. The GTK
+      backend of those releases rebuilds the closed window instead, which
+      cannot be detected from here.
       """
-      if self._trans_dialog is not None:
-        return False
       try:
-        widget = getattr(self.dialog, '_backend_widget', None)
+        widget = getattr(dialog, '_backend_widget', None)
         is_visible = getattr(widget, 'isVisible', None)
         # Only Qt top-level widgets expose isVisible(); other backends are skipped.
         return callable(is_visible) and not is_visible()
@@ -2368,8 +2375,12 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
         event = _active_dialog.waitForEvent(self._event_loop_timeout())
         eventType = event.eventType()
 
-        if eventType == MUI.YEventType.TimeoutEvent and self._main_window_closed():
-          logger.warning("Main window closed without a cancel event, quitting")
+        if eventType == MUI.YEventType.TimeoutEvent and self._window_closed(_active_dialog):
+          # Handled below as a normal user close of the active dialog.
+          if self._trans_dialog is not None:
+            logger.warning("Transaction dialog closed without a cancel event")
+          else:
+            logger.warning("Main window closed without a cancel event, quitting")
           eventType = MUI.YEventType.CancelEvent
 
         rebuild_package_list = False
