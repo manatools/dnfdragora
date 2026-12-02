@@ -1824,6 +1824,27 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
 
         return rebuild_package_list
 
+    def _main_window_closed(self):
+      """Return True if the main window was closed without a CancelEvent.
+
+      The AUI Qt backend keeps a single pending event that waitForEvent()
+      resets on entry, so a window-manager close ('X') delivered while this
+      loop is busy outside waitForEvent() (typically during the initial
+      package caching, when the polling timeout is very short) closes the
+      window but never reaches handleevent(). Without this check the loop
+      would keep running with no window, and dnfdragora-updater would
+      consider dnfdragora still running forever.
+      """
+      if self._trans_dialog is not None:
+        return False
+      try:
+        widget = getattr(self.dialog, '_backend_widget', None)
+        is_visible = getattr(widget, 'isVisible', None)
+        # Only Qt top-level widgets expose isVisible(); other backends are skipped.
+        return callable(is_visible) and not is_visible()
+      except Exception:
+        return False
+
     def _event_loop_timeout(self):
       """Return the polling timeout used by the main AUI event loop."""
       if self._status in (
@@ -2346,6 +2367,10 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
                           if self._trans_dialog is not None else self.dialog)
         event = _active_dialog.waitForEvent(self._event_loop_timeout())
         eventType = event.eventType()
+
+        if eventType == MUI.YEventType.TimeoutEvent and self._main_window_closed():
+          logger.warning("Main window closed without a cancel event, quitting")
+          eventType = MUI.YEventType.CancelEvent
 
         rebuild_package_list = False
         request_exit = False
