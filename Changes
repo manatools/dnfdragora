@@ -1,5 +1,6 @@
-202T-XX-YY v. 2.99.7
+202T-12-05 v. 2.99.7
 --------------------
+- Detected transaction dialog and main window closure without a cancel event
 - tray left-click used to update enqueued any click to launch dnfdragora for update. Now run once.
 - when dnfdragora hangs on closure for any reasons dnfdragora-updater cannot exit. Now it closes 
   dnfdragora and shutdown dnfdragora-updater to avoid to kill applications.
