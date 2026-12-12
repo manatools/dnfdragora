@@ -48,66 +48,6 @@ import gettext
 import logging
 logger = logging.getLogger('dnfdragora.ui')
 
-MAIN_WINDOW_DEFAULT_SIZE = (900, 600)
-MAIN_WINDOW_MAXIMUM_SIZE = (7680, 4320)
-SAVE_MAIN_WINDOW_SIZE_KEY = 'save_main_window_size'
-
-
-def save_main_window_size_enabled(preferences):
-    """Return whether main-window size persistence is enabled."""
-    if not isinstance(preferences, dict):
-        return True
-    settings = preferences.get('settings') or {}
-    if not isinstance(settings, dict):
-        return True
-    value = settings.get(SAVE_MAIN_WINDOW_SIZE_KEY)
-    return value if isinstance(value, bool) else True
-
-
-def validate_main_window_size(value, available_screen=None):
-    """Return a safe window size, or None when the saved value is invalid."""
-    if not isinstance(value, dict):
-        return None
-
-    width = value.get('width')
-    height = value.get('height')
-    if (isinstance(width, bool) or not isinstance(width, int) or
-            isinstance(height, bool) or not isinstance(height, int)):
-        return None
-
-    minimum_width, minimum_height = MAIN_WINDOW_DEFAULT_SIZE
-    maximum_width, maximum_height = MAIN_WINDOW_MAXIMUM_SIZE
-    if (width < minimum_width or height < minimum_height or
-            width > maximum_width or height > maximum_height):
-        return None
-
-    if isinstance(available_screen, (tuple, list)) and len(available_screen) == 2:
-        screen_width, screen_height = available_screen
-        if (isinstance(screen_width, int) and not isinstance(screen_width, bool) and
-                isinstance(screen_height, int) and not isinstance(screen_height, bool) and
-                screen_width > 0 and screen_height > 0):
-            if screen_width < minimum_width or screen_height < minimum_height:
-                return None
-            width = min(width, screen_width, maximum_width)
-            height = min(height, screen_height, maximum_height)
-
-    return width, height
-
-
-def initial_main_window_size(preferences, available_screen=None):
-    """Return the persisted main-window size, or the current default."""
-    if not save_main_window_size_enabled(preferences):
-        return MAIN_WINDOW_DEFAULT_SIZE
-    if not isinstance(preferences, dict):
-        return MAIN_WINDOW_DEFAULT_SIZE
-    view = preferences.get('view') or {}
-    if not isinstance(view, dict):
-        return MAIN_WINDOW_DEFAULT_SIZE
-    size = validate_main_window_size(
-        view.get('main_window_size'), available_screen)
-    return size or MAIN_WINDOW_DEFAULT_SIZE
-
-
 class UIError(Exception):
   'Raise an Error from UI'
   def __init__(self, msg=None):
@@ -242,6 +182,10 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
   It builds the AUI layout, handles frontend events, and bridges
   asynchronous backend (dnfdaemon) notifications to widgets.
     """
+
+    _MAIN_WINDOW_DEFAULT_SIZE = (900, 600)
+    _MAIN_WINDOW_MAXIMUM_SIZE = (7680, 4320)
+    _SAVE_MAIN_WINDOW_SIZE_KEY = 'save_main_window_size'
 
     def __init__(self, options=None):
         '''
@@ -520,8 +464,8 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
                 if self.config.userPreferences['settings'] is None:
                     self.config.userPreferences['settings'] = {}
                 user_settings = self.config.userPreferences['settings']
-                self.save_main_window_size = save_main_window_size_enabled(
-                    self.config.userPreferences)
+                self.save_main_window_size = (
+                    self._is_save_main_window_size_enabled())
                 #### MetaData
                 if 'metadata' in user_settings.keys():
                   metadata = user_settings['metadata']
@@ -580,6 +524,76 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
             'last_update': ''
           }
 
+    def _is_save_main_window_size_enabled(self):
+        """Return whether main-window size persistence is enabled."""
+        preferences = self.config.userPreferences
+        if not isinstance(preferences, dict):
+            return True
+        settings = preferences.get('settings') or {}
+        if not isinstance(settings, dict):
+            return True
+        value = settings.get(self._SAVE_MAIN_WINDOW_SIZE_KEY)
+        return value if isinstance(value, bool) else True
+
+    def _set_save_main_window_size(self, enabled):
+        """Update the main-window size persistence preference."""
+        self.save_main_window_size = bool(enabled)
+        preferences = self.config.userPreferences
+        if not isinstance(preferences, dict):
+            logger.error(
+                "Cannot save main-window size preference: invalid preferences data")
+            return
+        settings = preferences.get('settings')
+        if not isinstance(settings, dict):
+            settings = {}
+            preferences['settings'] = settings
+        settings[self._SAVE_MAIN_WINDOW_SIZE_KEY] = self.save_main_window_size
+
+    def _validate_main_window_size(self, value, available_screen=None):
+        """Return a safe window size, or None when the saved value is invalid."""
+        if not isinstance(value, dict):
+            return None
+
+        width = value.get('width')
+        height = value.get('height')
+        if (isinstance(width, bool) or not isinstance(width, int) or
+                isinstance(height, bool) or not isinstance(height, int)):
+            return None
+
+        minimum_width, minimum_height = self._MAIN_WINDOW_DEFAULT_SIZE
+        maximum_width, maximum_height = self._MAIN_WINDOW_MAXIMUM_SIZE
+        if (width < minimum_width or height < minimum_height or
+                width > maximum_width or height > maximum_height):
+            return None
+
+        if isinstance(available_screen, (tuple, list)) and len(available_screen) == 2:
+            screen_width, screen_height = available_screen
+            if (isinstance(screen_width, int) and
+                    not isinstance(screen_width, bool) and
+                    isinstance(screen_height, int) and
+                    not isinstance(screen_height, bool) and
+                    screen_width > 0 and screen_height > 0):
+                if screen_width < minimum_width or screen_height < minimum_height:
+                    return None
+                width = min(width, screen_width, maximum_width)
+                height = min(height, screen_height, maximum_height)
+
+        return width, height
+
+    def _initial_main_window_size(self, available_screen=None):
+        """Return the persisted main-window size, or the current default."""
+        if not self._is_save_main_window_size_enabled():
+            return self._MAIN_WINDOW_DEFAULT_SIZE
+        preferences = self.config.userPreferences
+        if not isinstance(preferences, dict):
+            return self._MAIN_WINDOW_DEFAULT_SIZE
+        view = preferences.get('view') or {}
+        if not isinstance(view, dict):
+            return self._MAIN_WINDOW_DEFAULT_SIZE
+        size = self._validate_main_window_size(
+            view.get('main_window_size'), available_screen)
+        return size or self._MAIN_WINDOW_DEFAULT_SIZE
+
     def _available_screen_size(self):
         """Return the available primary screen size when the backend exposes it."""
         try:
@@ -630,15 +644,15 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
         self.dialog = self.factory.createMainDialog()
 
         available_screen = self._available_screen_size()
-        window_size = initial_main_window_size(
-            self.config.userPreferences, available_screen)
+        window_size = self._initial_main_window_size(available_screen)
         view_preferences = self.config.userPreferences.get('view')
         saved_size = (
             view_preferences.get('main_window_size')
             if isinstance(view_preferences, dict) else None)
-        if (save_main_window_size_enabled(self.config.userPreferences) and
+        if (self._is_save_main_window_size_enabled() and
                 saved_size is not None and
-                validate_main_window_size(saved_size, available_screen) is None):
+                self._validate_main_window_size(
+                    saved_size, available_screen) is None):
             logger.warning("Ignoring invalid saved main window size: %r", saved_size)
 
         # Enforce a comfortable minimum size so the window opens with enough
@@ -646,7 +660,8 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
         # pane.  Units are PIXELS: 900×600 is comfortable on a 1080p display.
         min_size = self.factory.createMinSize(
            self.dialog,
-           MAIN_WINDOW_DEFAULT_SIZE[0], MAIN_WINDOW_DEFAULT_SIZE[1] )
+           self._MAIN_WINDOW_DEFAULT_SIZE[0],
+           self._MAIN_WINDOW_DEFAULT_SIZE[1])
         vbox = self.factory.createVBox(min_size)
         self.dialog.setSize(window_size[0], window_size[1])
 
@@ -1830,7 +1845,7 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
                 'width': self.dialog.width(),
                 'height': self.dialog.height(),
             }
-            safe_size = validate_main_window_size(
+            safe_size = self._validate_main_window_size(
                 saved_size, self._available_screen_size())
             if safe_size is None:
                 logger.warning(
@@ -1883,7 +1898,7 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
         except Exception:
             logger.exception("saveUserPreference: could not collect view/search state; settings will still be saved")
         if (save_window_size and
-                save_main_window_size_enabled(self.config.userPreferences)):
+                self._is_save_main_window_size_enabled()):
             self._save_main_window_size()
         self.config.saveUserPreferences()
 
