@@ -48,6 +48,66 @@ import gettext
 import logging
 logger = logging.getLogger('dnfdragora.ui')
 
+MAIN_WINDOW_DEFAULT_SIZE = (900, 600)
+MAIN_WINDOW_MAXIMUM_SIZE = (7680, 4320)
+SAVE_MAIN_WINDOW_SIZE_KEY = 'save_main_window_size'
+
+
+def save_main_window_size_enabled(preferences):
+    """Return whether main-window size persistence is enabled."""
+    if not isinstance(preferences, dict):
+        return True
+    settings = preferences.get('settings') or {}
+    if not isinstance(settings, dict):
+        return True
+    value = settings.get(SAVE_MAIN_WINDOW_SIZE_KEY)
+    return value if isinstance(value, bool) else True
+
+
+def validate_main_window_size(value, available_screen=None):
+    """Return a safe window size, or None when the saved value is invalid."""
+    if not isinstance(value, dict):
+        return None
+
+    width = value.get('width')
+    height = value.get('height')
+    if (isinstance(width, bool) or not isinstance(width, int) or
+            isinstance(height, bool) or not isinstance(height, int)):
+        return None
+
+    minimum_width, minimum_height = MAIN_WINDOW_DEFAULT_SIZE
+    maximum_width, maximum_height = MAIN_WINDOW_MAXIMUM_SIZE
+    if (width < minimum_width or height < minimum_height or
+            width > maximum_width or height > maximum_height):
+        return None
+
+    if isinstance(available_screen, (tuple, list)) and len(available_screen) == 2:
+        screen_width, screen_height = available_screen
+        if (isinstance(screen_width, int) and not isinstance(screen_width, bool) and
+                isinstance(screen_height, int) and not isinstance(screen_height, bool) and
+                screen_width > 0 and screen_height > 0):
+            if screen_width < minimum_width or screen_height < minimum_height:
+                return None
+            width = min(width, screen_width, maximum_width)
+            height = min(height, screen_height, maximum_height)
+
+    return width, height
+
+
+def initial_main_window_size(preferences, available_screen=None):
+    """Return the persisted main-window size, or the current default."""
+    if not save_main_window_size_enabled(preferences):
+        return MAIN_WINDOW_DEFAULT_SIZE
+    if not isinstance(preferences, dict):
+        return MAIN_WINDOW_DEFAULT_SIZE
+    view = preferences.get('view') or {}
+    if not isinstance(view, dict):
+        return MAIN_WINDOW_DEFAULT_SIZE
+    size = validate_main_window_size(
+        view.get('main_window_size'), available_screen)
+    return size or MAIN_WINDOW_DEFAULT_SIZE
+
+
 class UIError(Exception):
   'Raise an Error from UI'
   def __init__(self, msg=None):
@@ -256,6 +316,7 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
         self.always_yes = False
         self.force_dist_sync = False
         self.allow_erasing = False
+        self.save_main_window_size = True
         self.fuzzy_search = False
         self.newest_only = False
         self._search_nevra    = True   # search in package names/NEVRA   (with_nevra)
@@ -459,6 +520,8 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
                 if self.config.userPreferences['settings'] is None:
                     self.config.userPreferences['settings'] = {}
                 user_settings = self.config.userPreferences['settings']
+                self.save_main_window_size = save_main_window_size_enabled(
+                    self.config.userPreferences)
                 #### MetaData
                 if 'metadata' in user_settings.keys():
                   metadata = user_settings['metadata']
@@ -517,6 +580,37 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
             'last_update': ''
           }
 
+    def _available_screen_size(self):
+        """Return the available primary screen size when the backend exposes it."""
+        try:
+            backend = MUI.YUI.backend()
+            ui = MUI.YUI.ui()
+            backend_name = getattr(backend, 'value', backend)
+
+            if backend_name == 'qt':
+                qapp = getattr(ui, '_qapp', None)
+                screen = qapp.primaryScreen() if qapp is not None else None
+                if screen is not None:
+                    geometry = screen.availableGeometry()
+                    return int(geometry.width()), int(geometry.height())
+
+            if backend_name == 'gtk':
+                from gi.repository import Gdk
+                display = Gdk.Display.get_default()
+                monitors = display.get_monitors() if display is not None else None
+                if monitors is not None and monitors.get_n_items() > 0:
+                    monitor = monitors.get_item(0)
+                    geometry = monitor.get_geometry()
+                    return int(geometry.width), int(geometry.height)
+
+            if backend_name in ('ncurses', 'web'):
+                return None
+        except Exception:
+            logger.warning(
+                "Unable to determine available screen size; using the absolute size cap",
+                exc_info=True)
+        return None
+
     def _setupUI(self) :
         '''
             setup main dialog
@@ -535,11 +629,26 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
         ### MAIN DIALOG ###
         self.dialog = self.factory.createMainDialog()
 
+        available_screen = self._available_screen_size()
+        window_size = initial_main_window_size(
+            self.config.userPreferences, available_screen)
+        view_preferences = self.config.userPreferences.get('view')
+        saved_size = (
+            view_preferences.get('main_window_size')
+            if isinstance(view_preferences, dict) else None)
+        if (save_main_window_size_enabled(self.config.userPreferences) and
+                saved_size is not None and
+                validate_main_window_size(saved_size, available_screen) is None):
+            logger.warning("Ignoring invalid saved main window size: %r", saved_size)
+
         # Enforce a comfortable minimum size so the window opens with enough
         # space for the group tree, the full package table, and the description
         # pane.  Units are PIXELS: 900×600 is comfortable on a 1080p display.
-        min_size = self.factory.createMinSize(self.dialog, 900, 600)
+        min_size = self.factory.createMinSize(
+           self.dialog,
+           MAIN_WINDOW_DEFAULT_SIZE[0], MAIN_WINDOW_DEFAULT_SIZE[1] )
         vbox = self.factory.createVBox(min_size)
+        self.dialog.setSize(window_size[0], window_size[1])
 
         hbox_menubar = self.factory.createHBox(vbox)
 
@@ -1714,9 +1823,33 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
         logger.debug('Allow erasing option enabled')
       self.backend.BuildTransaction(options=options)
 
-    def saveUserPreference(self):
+    def _save_main_window_size(self):
+        """Collect and validate the current main window size."""
+        try:
+            saved_size = {
+                'width': self.dialog.width(),
+                'height': self.dialog.height(),
+            }
+            safe_size = validate_main_window_size(
+                saved_size, self._available_screen_size())
+            if safe_size is None:
+                logger.warning(
+                    "Not saving invalid main window size: %r", saved_size)
+                return
+            view = self.config.userPreferences.setdefault('view', {})
+            if not isinstance(view, dict):
+                view = {}
+                self.config.userPreferences['view'] = view
+            view['main_window_size'] = {
+                'width': safe_size[0],
+                'height': safe_size[1],
+            }
+        except Exception:
+            logger.exception("Could not save the main window size")
+
+    def saveUserPreference(self, save_window_size=False):
         '''
-        Save user preferences on exit and view layout if needed.
+        Save user preferences and, on exit, the main-window size if enabled.
         The view-state update (filter/view widgets) is guarded with try/except
         so that failures in popup-dialog context (widget not accessible) do not
         prevent the actual YAML file write.
@@ -1724,10 +1857,14 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
         try:
             filter = self._filterNameSelected()
             view = self._viewNameSelected()
-            self.config.userPreferences['view'] = {
+            saved_view = self.config.userPreferences.get('view')
+            if not isinstance(saved_view, dict):
+                saved_view = {}
+                self.config.userPreferences['view'] = saved_view
+            saved_view.update({
                 'show': view,
-                'filter': filter
-                }
+                'filter': filter,
+                })
 
             search = {
                 'fuzzy_search': self.fuzzy_search,
@@ -1739,12 +1876,15 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
                 settings['search'] = search
                 if 'show updates at startup' in settings.keys() :
                     if settings['show updates at startup'] :
-                        self.config.userPreferences['view']['filter'] = 'to_update'
+                        saved_view['filter'] = 'to_update'
                 if 'do not show groups at startup' in settings.keys():
                     if settings['do not show groups at startup'] :
-                        self.config.userPreferences['view']['show'] = 'all'
+                        saved_view['show'] = 'all'
         except Exception:
             logger.exception("saveUserPreference: could not collect view/search state; settings will still be saved")
+        if (save_window_size and
+                save_main_window_size_enabled(self.config.userPreferences)):
+            self._save_main_window_size()
         self.config.saveUserPreferences()
 
     def _updateActionView(self, newAction):
@@ -2463,7 +2603,7 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
           MUI.YUI.app().normalCursor()
 
       # Save user prefs on exit
-      self.saveUserPreference()
+      self.saveUserPreference(save_window_size=True)
 
       if MUI.YUI.app().isTextMode():
         self.glib_loop.quit()

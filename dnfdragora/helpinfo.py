@@ -156,7 +156,8 @@ class DNFDragoraHelpInfo(helpdata.HelpInfoBase):
           _('<li><b>Interval to check for updates</b>: how often dnfdragora-update checks for updates; value is expressed in minutes (10..10080).</li></ul>') + \
         _('<h2>Layout options</h2>') + \
           _('<ul><li><b>Show updates</b>: if checked dnfdragora starts with <i>updates</i> filter active, i.e. showing only package available for updates if any.</li>') + \
-          _('<li><b>Do not show groups view</b>: filtering by groups could require CPU if using comps, if this option is checked dnfdragora starts showing all packages.</li></ul>') + \
+          _('<li><b>Do not show groups view</b>: filtering by groups could require CPU if using comps, if this option is checked dnfdragora starts showing all packages.</li>') + \
+          _('<li><b>Save main window size on exit</b>: if checked, the main window size is saved when dnfdragora exits and safely restored at the next launch. The option is enabled by default.</li></ul>') + \
           _('<b>NOTE</b> that the above options require dnfdragora to be restarted.') + \
         _('<h2>Logging options</h2>') + \
           _('Enable these options to let dnfdragora log on file called <i>dnfdragora.log</i>.') + \

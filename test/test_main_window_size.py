@@ -1,0 +1,114 @@
+"""Tests for main-window size persistence and validation."""
+
+import os
+import sys
+from types import SimpleNamespace
+
+import pytest
+
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+
+from dnfdragora.ui import (
+    MAIN_WINDOW_DEFAULT_SIZE,
+    initial_main_window_size,
+    mainGui,
+    save_main_window_size_enabled,
+    validate_main_window_size,
+)
+
+
+class FakeConfig:
+    def __init__(self, preferences):
+        self.userPreferences = preferences
+        self.saved = 0
+
+    def saveUserPreferences(self):
+        self.saved += 1
+
+
+def make_main_gui(preferences, width=1200, height=800):
+    gui = mainGui.__new__(mainGui)
+    gui.config = FakeConfig(preferences)
+    gui.dialog = SimpleNamespace(width=lambda: width, height=lambda: height)
+    gui.fuzzy_search = False
+    gui.newest_only = False
+    gui._filterNameSelected = lambda: 'all'
+    gui._viewNameSelected = lambda: 'groups'
+    gui._available_screen_size = lambda: (1920, 1080)
+    return gui
+
+
+def test_first_run_uses_default_size():
+    assert initial_main_window_size({}) == MAIN_WINDOW_DEFAULT_SIZE
+
+
+def test_size_saved_on_exit_and_restored():
+    preferences = {'settings': {}}
+    gui = make_main_gui(preferences)
+
+    gui.saveUserPreference(save_window_size=True)
+
+    assert preferences['view']['main_window_size'] == {
+        'width': 1200,
+        'height': 800,
+    }
+    assert initial_main_window_size(preferences, (1920, 1080)) == (1200, 800)
+    assert gui.config.saved == 1
+
+
+def test_option_defaults_to_enabled_when_missing():
+    assert save_main_window_size_enabled({'settings': {}}) is True
+
+
+def test_disabled_option_ignores_and_does_not_update_size():
+    old_size = {'width': 1100, 'height': 750}
+    preferences = {
+        'settings': {'save_main_window_size': False},
+        'view': {'main_window_size': old_size},
+    }
+    gui = make_main_gui(preferences, width=1500, height=900)
+
+    assert initial_main_window_size(preferences, (1920, 1080)) == MAIN_WINDOW_DEFAULT_SIZE
+    gui.saveUserPreference(save_window_size=True)
+
+    assert preferences['view']['main_window_size'] == old_size
+    assert gui.config.saved == 1
+
+
+@pytest.mark.parametrize(
+    'saved_size',
+    [
+        None,
+        {},
+        {'width': '1000', 'height': 700},
+        {'width': True, 'height': 700},
+        {'width': 0, 'height': 700},
+        {'width': 899, 'height': 700},
+        {'width': 8000, 'height': 700},
+        {'width': 1000, 'height': 5000},
+    ],
+)
+def test_invalid_or_corrupted_size_falls_back_to_default(saved_size):
+    preferences = {
+        'settings': {},
+        'view': {'main_window_size': saved_size},
+    }
+
+    assert initial_main_window_size(preferences, (1920, 1080)) == MAIN_WINDOW_DEFAULT_SIZE
+
+
+def test_size_larger_than_available_screen_is_clamped():
+    assert validate_main_window_size(
+        {'width': 3000, 'height': 1800}, (1920, 1080)
+    ) == (1920, 1080)
+
+
+def test_size_falls_back_when_screen_is_smaller_than_minimum():
+    preferences = {
+        'settings': {},
+        'view': {'main_window_size': {'width': 1000, 'height': 700}},
+    }
+
+    assert initial_main_window_size(preferences, (800, 500)) == MAIN_WINDOW_DEFAULT_SIZE

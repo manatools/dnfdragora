@@ -1981,6 +1981,21 @@ class OptionDialog(basedialog.BaseDialog):
     self.eventManager.addWidgetEvent(self.showAll, self.onShowAll, True)
     self.widget_callbacks.append( { 'widget': self.showAll, 'handler': self.onShowAll} )
 
+    save_main_window_size = self._safe_cfg_get(
+      self._user_prefs(), 'settings', 'save_main_window_size', default=True)
+    self.save_main_window_size = self.factory.createCheckBox(
+      self.factory.createLeft(vbox),
+      _("Save main window size on exit"),
+      save_main_window_size
+    )
+    self.save_main_window_size.setNotify(True)
+    self.eventManager.addWidgetEvent(
+      self.save_main_window_size, self.onSaveMainWindowSize, True)
+    self.widget_callbacks.append({
+      'widget': self.save_main_window_size,
+      'handler': self.onSaveMainWindowSize,
+    })
+
     self.factory.createVStretch(vbox)
     self.config_tab.showChild()
 
@@ -2087,6 +2102,16 @@ class OptionDialog(basedialog.BaseDialog):
     else:
       logger.error("OptionDialog: Invalid object passed %s", obj.widgetClass())
 
+  def onSaveMainWindowSize(self, obj):
+    '''
+    Main window size persistence changing
+    '''
+    if obj.widgetClass() == "YCheckBox":
+      self._ensure_settings()['save_main_window_size'] = obj.isChecked()
+      self.parent.save_main_window_size = obj.isChecked()
+    else:
+      logger.error("OptionDialog: Invalid object passed %s", obj.widgetClass())
+
   def onFuzzySearch(self, obj):
     pass  # Search options moved to SearchDialog
 
@@ -2188,6 +2213,8 @@ class OptionDialog(basedialog.BaseDialog):
       s = self._ensure_settings()
       s['show updates at startup'] = False
       s['do not show groups at startup'] = False
+      s['save_main_window_size'] = True
+      self.parent.save_main_window_size = True
       self._openLayoutOptions()
     elif k == "logging":
       self._ensure_settings()['log'] = {
