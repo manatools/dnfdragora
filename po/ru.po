@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-22 19:18+0100\n"
+"POT-Creation-Date: 2026-12-12 18:55+0100\n"
 "PO-Revision-Date: 2017-01-09 12:17+0000\n"
 "Last-Translator: AlexL <loginov.alex.valer@gmail.com>, 2026\n"
 "Language-Team: Russian (https://app.transifex.com/MageiaLinux/teams/9361/"
@@ -172,8 +172,8 @@ msgstr "Базовая система"
 msgid "Content"
 msgstr "Содержание"
 
-#: dnfdragora/compsicons.py:39 dnfdragora/dialogs.py:2279
-#: dnfdragora/groupicons.py:17 dnfdragora/ui.py:614 dnfdragora/ui.py:629
+#: dnfdragora/compsicons.py:39 dnfdragora/dialogs.py:2302
+#: dnfdragora/groupicons.py:17 dnfdragora/ui.py:738 dnfdragora/ui.py:753
 msgid "All"
 msgstr "Все"
 
@@ -393,7 +393,7 @@ msgid "  Contains package:"
 msgstr "  Содержит пакет:"
 
 #: dnfdragora/dialogs.py:135 dnfdragora/dialogs.py:590
-#: dnfdragora/dialogs.py:1309 dnfdragora/dialogs.py:1365 dnfdragora/ui.py:595
+#: dnfdragora/dialogs.py:1309 dnfdragora/dialogs.py:1365 dnfdragora/ui.py:719
 msgid "Name"
 msgstr "Название"
 
@@ -401,7 +401,7 @@ msgstr "Название"
 msgid "EVR"
 msgstr "EVR"
 
-#: dnfdragora/dialogs.py:137 dnfdragora/ui.py:595
+#: dnfdragora/dialogs.py:137 dnfdragora/ui.py:719
 msgid "Arch"
 msgstr "Архитектура"
 
@@ -413,7 +413,7 @@ msgstr "Действие"
 msgid "Date"
 msgstr "Дата"
 
-#: dnfdragora/dialogs.py:140 dnfdragora/ui.py:595
+#: dnfdragora/dialogs.py:140 dnfdragora/ui.py:719
 msgid "Summary"
 msgstr "Сводка"
 
@@ -437,7 +437,7 @@ msgstr "&Закрыть"
 msgid "Error: %s"
 msgstr "Ошибка: %s"
 
-#: dnfdragora/dialogs.py:252 dnfdragora/ui.py:822
+#: dnfdragora/dialogs.py:252 dnfdragora/ui.py:946
 msgid "installed"
 msgstr "установлено"
 
@@ -478,7 +478,7 @@ msgstr "понизить"
 msgid "reinstall"
 msgstr "переустановить"
 
-#: dnfdragora/dialogs.py:376 dnfdragora/dialogs.py:388 dnfdragora/ui.py:747
+#: dnfdragora/dialogs.py:376 dnfdragora/dialogs.py:388 dnfdragora/ui.py:871
 msgid "Advisory information"
 msgstr "Информация о бюллетенях"
 
@@ -531,11 +531,11 @@ msgid "Advisory ID"
 msgstr "ID бюллетеня"
 
 #: dnfdragora/dialogs.py:478 dnfdragora/dialogs.py:592
-#: dnfdragora/dialogs.py:1310 dnfdragora/ui.py:1390
+#: dnfdragora/dialogs.py:1310 dnfdragora/ui.py:1514
 msgid "Type"
 msgstr "Тип"
 
-#: dnfdragora/dialogs.py:479 dnfdragora/dialogs.py:593 dnfdragora/ui.py:1390
+#: dnfdragora/dialogs.py:479 dnfdragora/dialogs.py:593 dnfdragora/ui.py:1514
 msgid "Severity"
 msgstr "Важность"
 
@@ -560,7 +560,7 @@ msgstr "Выбор"
 msgid "No advisory selected"
 msgstr "Бюллетень не выбран"
 
-#: dnfdragora/dialogs.py:594 dnfdragora/ui.py:603
+#: dnfdragora/dialogs.py:594 dnfdragora/ui.py:727
 msgid "Status"
 msgstr "Статус"
 
@@ -610,7 +610,7 @@ msgstr "Ошибка"
 #: dnfdragora/dialogs.py:869 dnfdragora/dialogs.py:882
 #: dnfdragora/dialogs.py:889 dnfdragora/dialogs.py:897
 #: dnfdragora/dialogs.py:911 dnfdragora/dialogs.py:918
-#: dnfdragora/dialogs.py:926 dnfdragora/ui.py:751
+#: dnfdragora/dialogs.py:926 dnfdragora/ui.py:875
 msgid "Offline transactions"
 msgstr "Автономные транзакции"
 
@@ -748,7 +748,7 @@ msgstr "Данные автономных транзакций очищены."
 msgid "Failed to clean offline transaction data: %s"
 msgstr "Не удалось очистить данные автономных транзакций: %s"
 
-#: dnfdragora/dialogs.py:947 dnfdragora/ui.py:750 dnfdragora/ui.py:2231
+#: dnfdragora/dialogs.py:947 dnfdragora/ui.py:874 dnfdragora/ui.py:2414
 msgid "System upgrade"
 msgstr "Обновление системы"
 
@@ -942,7 +942,7 @@ msgstr "Метки дистрибутива"
 msgid "Updated"
 msgstr "Обновлено"
 
-#: dnfdragora/dialogs.py:1336 dnfdragora/ui.py:595
+#: dnfdragora/dialogs.py:1336 dnfdragora/ui.py:719
 msgid "Size"
 msgstr "Размер"
 
@@ -982,7 +982,7 @@ msgstr "Ид."
 msgid "Information"
 msgstr "Информация"
 
-#: dnfdragora/dialogs.py:1383 dnfdragora/ui.py:707 dnfdragora/ui.py:1770
+#: dnfdragora/dialogs.py:1383 dnfdragora/ui.py:831 dnfdragora/ui.py:1925
 msgid "&Apply"
 msgstr "&Применить"
 
@@ -1067,52 +1067,56 @@ msgstr "Показывать обновления"
 msgid "Do not show groups view"
 msgstr "Не показывать панель групп"
 
-#: dnfdragora/dialogs.py:2003
+#: dnfdragora/dialogs.py:1986
+msgid "Save main window size on exit"
+msgstr ""
+
+#: dnfdragora/dialogs.py:2016
 msgid "Logging options (active at next startup)"
 msgstr "Параметры журналирования (активируются при следующем запуске)"
 
-#: dnfdragora/dialogs.py:2020
+#: dnfdragora/dialogs.py:2033
 msgid "Enable logging"
 msgstr "Включить журналирование"
 
-#: dnfdragora/dialogs.py:2029
+#: dnfdragora/dialogs.py:2042
 msgid "Change &directory"
 msgstr "Изменить &каталог"
 
-#: dnfdragora/dialogs.py:2034
+#: dnfdragora/dialogs.py:2047
 msgid "Debug level"
 msgstr "Уровень отладки"
 
-#: dnfdragora/dialogs.py:2067
+#: dnfdragora/dialogs.py:2080
 msgid "Choose log destination directory"
 msgstr "Выбрать каталог назначения для журнала"
 
-#: dnfdragora/dialogs.py:2241
+#: dnfdragora/dialogs.py:2264
 msgid "Find packages"
 msgstr "Найти пакеты"
 
-#: dnfdragora/dialogs.py:2280 dnfdragora/progress_ui.py:118
-#: dnfdragora/ui.py:615
+#: dnfdragora/dialogs.py:2303 dnfdragora/progress_ui.py:118
+#: dnfdragora/ui.py:739
 msgid "Installed"
 msgstr "Установлено"
 
-#: dnfdragora/dialogs.py:2281
+#: dnfdragora/dialogs.py:2304
 msgid "Available"
 msgstr "Доступно"
 
-#: dnfdragora/dialogs.py:2282
+#: dnfdragora/dialogs.py:2305
 msgid "Upgrades"
 msgstr "Обновления"
 
-#: dnfdragora/dialogs.py:2283
+#: dnfdragora/dialogs.py:2306
 msgid "Upgradable"
 msgstr "Можно обновить"
 
-#: dnfdragora/dialogs.py:2304
+#: dnfdragora/dialogs.py:2327
 msgid "Find:"
 msgstr "Найти:"
 
-#: dnfdragora/dialogs.py:2312
+#: dnfdragora/dialogs.py:2335
 msgid ""
 "Enter the search pattern. In text mode: words separated by spaces or commas. "
 "In dependency query mode: capability name (e.g. 'python3', '/usr/bin/"
@@ -1122,71 +1126,71 @@ msgstr ""
 "запятыми. В режиме запроса зависимостей: имя возможности (например, "
 "'python3', '/usr/bin/python3')."
 
-#: dnfdragora/dialogs.py:2319
+#: dnfdragora/dialogs.py:2342
 msgid "Search in:"
 msgstr "Поиск в:"
 
-#: dnfdragora/dialogs.py:2320
+#: dnfdragora/dialogs.py:2343
 msgid "N&ames"
 msgstr "&Имена"
 
-#: dnfdragora/dialogs.py:2322
+#: dnfdragora/dialogs.py:2345
 msgid "Search in package names and NEVRA (name-epoch:version-release.arch)."
 msgstr "Поиск в именах пакетов и NEVRA (имя-эпоха:версия-релиз.архитектура)."
 
-#: dnfdragora/dialogs.py:2323
+#: dnfdragora/dialogs.py:2346
 msgid "&Provides"
 msgstr "&Предоставления"
 
-#: dnfdragora/dialogs.py:2325
+#: dnfdragora/dialogs.py:2348
 msgid "Also match packages whose Provides: tags include the search pattern."
 msgstr ""
 "Также следует искать пакеты, у которых теги Provides(Предоставления): "
 "содержат шаблон поиска."
 
-#: dnfdragora/dialogs.py:2326
+#: dnfdragora/dialogs.py:2349
 msgid "&Files"
 msgstr "&Файлы"
 
-#: dnfdragora/dialogs.py:2328
+#: dnfdragora/dialogs.py:2351
 msgid "Match packages that own files whose path matches the pattern."
 msgstr ""
 "Искать пакеты, которым принадлежат файлы, путь к которым соответствует "
 "заданному шаблону."
 
-#: dnfdragora/dialogs.py:2331
+#: dnfdragora/dialogs.py:2354
 msgid "&Binaries"
 msgstr "&Бинарные файлы"
 
-#: dnfdragora/dialogs.py:2333
+#: dnfdragora/dialogs.py:2356
 msgid ""
 "Restrict file matching to /usr/bin and /usr/sbin only (subset of Files)."
 msgstr ""
 "Ограничить поиск файлов только папками /usr/bin и /usr/sbin (подмножество "
 "файлов)."
 
-#: dnfdragora/dialogs.py:2334
+#: dnfdragora/dialogs.py:2357
 msgid "S&ources"
 msgstr "И&сточники"
 
-#: dnfdragora/dialogs.py:2336
+#: dnfdragora/dialogs.py:2359
 msgid "Include source RPMs (*.src.rpm) in the results."
 msgstr "Включить RPM-пакеты исходников (*.src.rpm) в результаты."
 
-#: dnfdragora/dialogs.py:2338
+#: dnfdragora/dialogs.py:2361
 msgid "Su&mmary"
 msgstr "Св&одка "
 
-#: dnfdragora/dialogs.py:2340
+#: dnfdragora/dialogs.py:2363
 msgid "Search in package summaries. Only available in regexp mode."
 msgstr ""
 "Поиск в сводках пакетов. Доступно только в режиме регулярных выражений."
 
-#: dnfdragora/dialogs.py:2344
+#: dnfdragora/dialogs.py:2367
 msgid "Scope:"
 msgstr "Объём:"
 
-#: dnfdragora/dialogs.py:2355
+#: dnfdragora/dialogs.py:2378
 msgid ""
 "Limit the search to a subset of packages: all, installed, available to "
 "install, upgrades or upgradable."
@@ -1194,11 +1198,11 @@ msgstr ""
 "Ограничить поиск подмножеством пакетов: все, установленные, доступные для "
 "установки, обновления или пакеты, подлежащие обновлению."
 
-#: dnfdragora/dialogs.py:2357
+#: dnfdragora/dialogs.py:2380
 msgid "Use &regexp"
 msgstr "Использовать &регулярное выражение"
 
-#: dnfdragora/dialogs.py:2360
+#: dnfdragora/dialogs.py:2383
 msgid ""
 "Treat the Find field as a regular expression (Python re syntax). Disables "
 "multi-field search."
@@ -1206,19 +1210,19 @@ msgstr ""
 "Рассмотреть поле «Найти» как регулярное выражение (синтаксис Python re). "
 "Отключает поиск по нескольким полям."
 
-#: dnfdragora/dialogs.py:2362
+#: dnfdragora/dialogs.py:2385
 msgid "&Latest only"
 msgstr "&Только последний"
 
-#: dnfdragora/dialogs.py:2364
+#: dnfdragora/dialogs.py:2387
 msgid "Show only the latest version of each package name."
 msgstr "Отобразить только последнюю версию каждого пакета."
 
-#: dnfdragora/dialogs.py:2365
+#: dnfdragora/dialogs.py:2388
 msgid "Fu&zzy search"
 msgstr "Не&чёткий поиск"
 
-#: dnfdragora/dialogs.py:2367
+#: dnfdragora/dialogs.py:2390
 msgid ""
 "Automatically add wildcards around each search token (e.g. 'gtk' becomes "
 "'*gtk*'). Disabled in regexp mode."
@@ -1227,11 +1231,11 @@ msgstr ""
 "токена (например, 'gtk' становится '*gtk*'). Отключено в режиме регулярных "
 "выражений."
 
-#: dnfdragora/dialogs.py:2368
+#: dnfdragora/dialogs.py:2391
 msgid "Case &sensitive"
 msgstr "С &учётом регистра"
 
-#: dnfdragora/dialogs.py:2371
+#: dnfdragora/dialogs.py:2394
 msgid ""
 "When checked, the search is case-sensitive. By default search is case-"
 "insensitive."
@@ -1239,51 +1243,51 @@ msgstr ""
 "Если этот параметр включен, поиск чувствителен к регистру. По умолчанию "
 "поиск нечувствителен к регистру."
 
-#: dnfdragora/dialogs.py:2380
+#: dnfdragora/dialogs.py:2403
 msgid "(none)"
 msgstr "(нет)"
 
-#: dnfdragora/dialogs.py:2381
+#: dnfdragora/dialogs.py:2404
 msgid "provide"
 msgstr "предоставляет"
 
-#: dnfdragora/dialogs.py:2382
+#: dnfdragora/dialogs.py:2405
 msgid "require"
 msgstr "требует"
 
-#: dnfdragora/dialogs.py:2383
+#: dnfdragora/dialogs.py:2406
 msgid "depend on"
 msgstr "зависит от"
 
-#: dnfdragora/dialogs.py:2384
+#: dnfdragora/dialogs.py:2407
 msgid "recommend"
 msgstr "рекомендует"
 
-#: dnfdragora/dialogs.py:2385
+#: dnfdragora/dialogs.py:2408
 msgid "enhance"
 msgstr "увеличивает"
 
-#: dnfdragora/dialogs.py:2386
+#: dnfdragora/dialogs.py:2409
 msgid "suggest"
 msgstr "предлагает"
 
-#: dnfdragora/dialogs.py:2387
+#: dnfdragora/dialogs.py:2410
 msgid "supplement"
 msgstr "добавляет"
 
-#: dnfdragora/dialogs.py:2388
+#: dnfdragora/dialogs.py:2411
 msgid "obsolete"
 msgstr "устаревает"
 
-#: dnfdragora/dialogs.py:2389
+#: dnfdragora/dialogs.py:2412
 msgid "conflict with"
 msgstr "конфликтует с"
 
-#: dnfdragora/dialogs.py:2392
+#: dnfdragora/dialogs.py:2415
 msgid "&Dependency query"
 msgstr "&Запрос зависимостей"
 
-#: dnfdragora/dialogs.py:2394
+#: dnfdragora/dialogs.py:2417
 msgid ""
 "When checked, the Find field is used as a capability name and packages are "
 "searched by dependency relation instead of text pattern."
@@ -1292,11 +1296,11 @@ msgstr ""
 "возможности, и поиск пакетов осуществляется по отношению зависимостей, а не "
 "по текстовому шаблону."
 
-#: dnfdragora/dialogs.py:2399
+#: dnfdragora/dialogs.py:2422
 msgid "Find packages that:"
 msgstr "Найдите пакеты, которые:"
 
-#: dnfdragora/dialogs.py:2412
+#: dnfdragora/dialogs.py:2435
 msgid ""
 "Choose the dependency relation to search: provide, require, depend on, "
 "recommend, etc."
@@ -1304,61 +1308,61 @@ msgstr ""
 "Выберите отношение зависимости для поиска: предоставляет, требует, зависит "
 "от, рекомендует и т. д."
 
-#: dnfdragora/dialogs.py:2413
+#: dnfdragora/dialogs.py:2436
 msgid "the capability in \"Find\" field"
 msgstr "возможность в поле «Найти»"
 
-#: dnfdragora/dialogs.py:2420
+#: dnfdragora/dialogs.py:2443
 msgid "Limit to repositories"
 msgstr "Ограничить репозиториями"
 
-#: dnfdragora/dialogs.py:2422
+#: dnfdragora/dialogs.py:2445
 msgid "When checked, the search is restricted to the selected repositories."
 msgstr "Если отмечено, поиск ограничивается выбранными репозиториями."
 
-#: dnfdragora/dialogs.py:2445
+#: dnfdragora/dialogs.py:2468
 msgid "Limit to architectures"
 msgstr "Ограничить архитектурами"
 
-#: dnfdragora/dialogs.py:2447
+#: dnfdragora/dialogs.py:2470
 msgid ""
 "When checked, the search is restricted to the selected CPU architectures."
 msgstr ""
 "Если отмечено, поиск ограничивается выбранными архитектурами процессора."
 
-#: dnfdragora/dialogs.py:2472 dnfdragora/ui.py:692
+#: dnfdragora/dialogs.py:2495 dnfdragora/ui.py:816
 msgid "&Search"
 msgstr "&Поиск"
 
-#: dnfdragora/dialogs.py:2473
+#: dnfdragora/dialogs.py:2496
 msgid "Run the search and show matching packages."
 msgstr "Запустить поиск и показать подходящие пакеты."
 
-#: dnfdragora/dialogs.py:2475
+#: dnfdragora/dialogs.py:2498
 msgid "&Clear"
 msgstr "&Очистить"
 
-#: dnfdragora/dialogs.py:2476
+#: dnfdragora/dialogs.py:2499
 msgid "Clear the Find field and reset the dependency query frame."
 msgstr "Очистить поле поиска и сбросить параметры запроса зависимостей."
 
-#: dnfdragora/dialogs.py:2478
+#: dnfdragora/dialogs.py:2501
 msgid "C&lose"
 msgstr "Закр&ыть"
 
-#: dnfdragora/dialogs.py:2479
+#: dnfdragora/dialogs.py:2502
 msgid "Close this dialog without running a new search."
 msgstr "Закрыть этот диалог без запуска нового поиска."
 
-#: dnfdragora/dialogs.py:2694 dnfdragora/ui.py:1618
+#: dnfdragora/dialogs.py:2717 dnfdragora/ui.py:1742
 msgid "Invalid regular expression"
 msgstr "Неверное регулярное выражение"
 
-#: dnfdragora/dialogs.py:2742
+#: dnfdragora/dialogs.py:2765
 msgid "(embedded in repository metadata)"
 msgstr "(встроено в метаданные репозитория)"
 
-#: dnfdragora/dialogs.py:2751
+#: dnfdragora/dialogs.py:2774
 #, python-format
 msgid ""
 "Do you want to import this GPG key?<br><br>Key        : 0x%(id)s:"
@@ -1370,7 +1374,7 @@ msgstr ""
 "польз.     : \"%(user)s\"<br>Отпечаток: \"%(fingerprint)s\"<br>Времен. "
 "метка.  : \"%(timestamp)s\"<br>С       : %(file)s"
 
-#: dnfdragora/dialogs.py:2763
+#: dnfdragora/dialogs.py:2786
 msgid "GPG key missed"
 msgstr "Отсутствует GPG ключ"
 
@@ -1920,19 +1924,19 @@ msgstr "Перейти к указателю"
 msgid "Menu line"
 msgstr "Строка меню"
 
-#: dnfdragora/helpinfo.py:32 dnfdragora/helpinfo.py:185
+#: dnfdragora/helpinfo.py:32 dnfdragora/helpinfo.py:186
 msgid "Views, filters and search"
 msgstr "Виды, фильтры и поиск"
 
-#: dnfdragora/helpinfo.py:33 dnfdragora/helpinfo.py:213
+#: dnfdragora/helpinfo.py:33 dnfdragora/helpinfo.py:214
 msgid "Group panel"
 msgstr "Панель групп"
 
-#: dnfdragora/helpinfo.py:34 dnfdragora/helpinfo.py:223
+#: dnfdragora/helpinfo.py:34 dnfdragora/helpinfo.py:224
 msgid "Package panel"
 msgstr "Панель пакетов"
 
-#: dnfdragora/helpinfo.py:35 dnfdragora/helpinfo.py:234
+#: dnfdragora/helpinfo.py:35 dnfdragora/helpinfo.py:235
 msgid "Information panel"
 msgstr "Информационная панель"
 
@@ -1944,26 +1948,26 @@ msgstr "Строка прогресса"
 msgid "Button line"
 msgstr "Строка кнопок"
 
-#: dnfdragora/helpinfo.py:38 dnfdragora/helpinfo.py:201
+#: dnfdragora/helpinfo.py:38 dnfdragora/helpinfo.py:202
 msgid "Search dialog"
 msgstr "Диалог поиска"
 
 #: dnfdragora/helpinfo.py:39 dnfdragora/helpinfo.py:123
-#: dnfdragora/helpinfo.py:271
+#: dnfdragora/helpinfo.py:272
 msgid "History dialog"
 msgstr "Диалог журнала"
 
-#: dnfdragora/helpinfo.py:40 dnfdragora/helpinfo.py:322
+#: dnfdragora/helpinfo.py:40 dnfdragora/helpinfo.py:323
 msgid "Offline transactions dialog"
 msgstr "Диалог автономных транзакций"
 
 #: dnfdragora/helpinfo.py:41 dnfdragora/helpinfo.py:125
-#: dnfdragora/helpinfo.py:337
+#: dnfdragora/helpinfo.py:338
 msgid "System upgrade dialog"
 msgstr "Диалог обновления системы"
 
 #: dnfdragora/helpinfo.py:42 dnfdragora/helpinfo.py:128
-#: dnfdragora/helpinfo.py:356
+#: dnfdragora/helpinfo.py:357
 msgid "Advisory information dialog"
 msgstr "Диалог информации о бюллетенях"
 
@@ -2086,9 +2090,9 @@ msgstr ""
 "кода и тестовые репозитории. Разверните панель фильтров, отметив ее "
 "заголовок, чтобы отобразить три дополнительных флажка:<br>"
 
-#: dnfdragora/helpinfo.py:105 dnfdragora/helpinfo.py:279
-#: dnfdragora/helpinfo.py:286 dnfdragora/helpinfo.py:294
-#: dnfdragora/helpinfo.py:301
+#: dnfdragora/helpinfo.py:105 dnfdragora/helpinfo.py:280
+#: dnfdragora/helpinfo.py:287 dnfdragora/helpinfo.py:295
+#: dnfdragora/helpinfo.py:302
 msgid "<ul>"
 msgstr "<ul>"
 
@@ -2114,9 +2118,9 @@ msgstr ""
 "<li><b>Тестирование</b>: показывать репозитории, идентификатор которых "
 "содержит <i>testing</i>.</li>"
 
-#: dnfdragora/helpinfo.py:109 dnfdragora/helpinfo.py:283
-#: dnfdragora/helpinfo.py:291 dnfdragora/helpinfo.py:298
-#: dnfdragora/helpinfo.py:308
+#: dnfdragora/helpinfo.py:109 dnfdragora/helpinfo.py:284
+#: dnfdragora/helpinfo.py:292 dnfdragora/helpinfo.py:299
+#: dnfdragora/helpinfo.py:309
 msgid "</ul>"
 msgstr "</ul>"
 
@@ -2325,22 +2329,26 @@ msgstr ""
 msgid ""
 "<li><b>Do not show groups view</b>: filtering by groups could require CPU if "
 "using comps, if this option is checked dnfdragora starts showing all "
-"packages.</li></ul>"
+"packages.</li>"
 msgstr ""
-"<li><b>Не показывать панель групп:</b> фильтрация по группам может "
-"значительно нагрузить процессор при использовании comps. Если этот пункт "
-"отмечен, dnfdragora будет показывать все пакеты.</li></ul>"
 
 #: dnfdragora/helpinfo.py:160
+msgid ""
+"<li><b>Save main window size on exit</b>: if checked, the main window size "
+"is saved when dnfdragora exits and safely restored at the next launch. The "
+"option is enabled by default.</li></ul>"
+msgstr ""
+
+#: dnfdragora/helpinfo.py:161
 msgid "<b>NOTE</b> that the above options require dnfdragora to be restarted."
 msgstr ""
 "<b>ПРИМЕЧАНИЕ</b>: указанные выше параметры требуют перезапуска dnfdragora."
 
-#: dnfdragora/helpinfo.py:161
+#: dnfdragora/helpinfo.py:162
 msgid "<h2>Logging options</h2>"
 msgstr "<h2>Параметры журналирования</h2>"
 
-#: dnfdragora/helpinfo.py:162
+#: dnfdragora/helpinfo.py:163
 msgid ""
 "Enable these options to let dnfdragora log on file called <i>dnfdragora.log</"
 "i>."
@@ -2348,7 +2356,7 @@ msgstr ""
 "Отметьте соответствующие пункты, чтобы включить журналирование в файл с "
 "именем <i>dnfdragora.log</i>."
 
-#: dnfdragora/helpinfo.py:163
+#: dnfdragora/helpinfo.py:164
 msgid ""
 "<ul><li><b>Change directory</b>: this option allows you to set the logging "
 "directory; the directory must exist and needs write permission.</li>"
@@ -2356,38 +2364,38 @@ msgstr ""
 "<ul><li><b>Изменить каталог</b>: эта опция позволяет задать каталог для "
 "ведения журналов; каталог должен существовать и иметь права на запись.</li>"
 
-#: dnfdragora/helpinfo.py:164
+#: dnfdragora/helpinfo.py:165
 msgid ""
 "<li><b>Debug level</b>: if checked, verbose logging is enabled.</li></ul>"
 msgstr ""
 "<li><b>Уровень отладки</b>: если отмечено, включается подробное логирование."
 "</li></ul>"
 
-#: dnfdragora/helpinfo.py:172
+#: dnfdragora/helpinfo.py:173
 msgid "Help Menu"
 msgstr "Меню «Помощь»"
 
-#: dnfdragora/helpinfo.py:174
+#: dnfdragora/helpinfo.py:175
 msgid "<h2>Manual</h2>"
 msgstr "<h2>Руководство</h2>"
 
-#: dnfdragora/helpinfo.py:175
+#: dnfdragora/helpinfo.py:176
 msgid "This menu opens dnfdragora help dialog."
 msgstr "Это меню открывает диалоговое окно справки dnfdragora."
 
-#: dnfdragora/helpinfo.py:176
+#: dnfdragora/helpinfo.py:177
 msgid "<h2>About</h2>"
 msgstr "<h2>О программе</h2>"
 
-#: dnfdragora/helpinfo.py:177
+#: dnfdragora/helpinfo.py:178
 msgid "This menu opens dnfdragora about dialog."
 msgstr "Этот пункт меню открывает диалоговое окно с данными о dnfdragora."
 
-#: dnfdragora/helpinfo.py:187
+#: dnfdragora/helpinfo.py:188
 msgid "<h2>Views</h2>"
 msgstr "<h2>Отображения</h2>"
 
-#: dnfdragora/helpinfo.py:188
+#: dnfdragora/helpinfo.py:189
 msgid ""
 "The first combobox allows you to show packages by groups. If <i>Groups</i> "
 "is selected, the group panel shows a tree view containing groups, and "
@@ -2397,17 +2405,17 @@ msgstr ""
 "выбраны <i>Группы</i>, панель групп отображает древовидный список групп, и "
 "при выборе группы связанные с ней пакеты отображаются на панели пакетов.<br>"
 
-#: dnfdragora/helpinfo.py:189
+#: dnfdragora/helpinfo.py:190
 msgid ""
 "If <i>All</i> is selected, the package panel contains all the packages.<br>"
 msgstr "Если выбрано <i>Все</i>, на панели пакетов содержатся все пакеты.<br>"
 
-#: dnfdragora/helpinfo.py:190 dnfdragora/helpinfo.py:277
-#: dnfdragora/helpinfo.py:361
+#: dnfdragora/helpinfo.py:191 dnfdragora/helpinfo.py:278
+#: dnfdragora/helpinfo.py:362
 msgid "<h2>Filters</h2>"
 msgstr "<h2>Фильтры</h2>"
 
-#: dnfdragora/helpinfo.py:191
+#: dnfdragora/helpinfo.py:192
 msgid ""
 "The Filter combobox allows you to filter the packages shown in the package "
 "panel by:"
@@ -2415,16 +2423,16 @@ msgstr ""
 "Выпадающий список «Фильтр» позволяет фильтровать пакеты, отображаемые на "
 "панели пакетов, по следующим параметрам:"
 
-#: dnfdragora/helpinfo.py:193
+#: dnfdragora/helpinfo.py:194
 msgid "<li><b>Installed</b>: shows installed packages only.</li>"
 msgstr "<li><b>Установленные</b>: показывать только установленные пакеты.</li>"
 
-#: dnfdragora/helpinfo.py:194
+#: dnfdragora/helpinfo.py:195
 msgid "<li><b>Not installed</b>: shows available packages only.</li>"
 msgstr ""
 "<li><b>Неустановленные:</b> показать только неустановленные пакеты.</li>"
 
-#: dnfdragora/helpinfo.py:195
+#: dnfdragora/helpinfo.py:196
 msgid ""
 "<li><b>To update</b>: shows packages that are available for updates only.</"
 "li>"
@@ -2432,7 +2440,7 @@ msgstr ""
 "<li><b>Для обновления</b>: показывать только пакеты, доступные для "
 "обновления.</li>"
 
-#: dnfdragora/helpinfo.py:196
+#: dnfdragora/helpinfo.py:197
 msgid ""
 "<li><b>Desktop Applications</b>: shows packages that provide desktop/GUI "
 "applications.</li>"
@@ -2440,7 +2448,7 @@ msgstr ""
 "<li><b>Настольные приложения</b>: показывает пакеты, предоставляющие "
 "приложения с графическим интерфейсом.</li>"
 
-#: dnfdragora/helpinfo.py:197
+#: dnfdragora/helpinfo.py:198
 msgid ""
 "<li><b>Show x86_64 and noarch only</b>: if dnfdragora is running on x86_64 "
 "architecture, it hides i686 packages.</li>"
@@ -2448,7 +2456,7 @@ msgstr ""
 "<li><b>Показывать только x86_64 и noarch:</b> если dnfdragora запущен на "
 "архитектуре x86_64, этот пункт скроет пакеты архитектуры i686.</li>"
 
-#: dnfdragora/helpinfo.py:198
+#: dnfdragora/helpinfo.py:199
 msgid ""
 "<li><b>All</b>: shows all the packages, i.e. available, updates and "
 "installed.</li>"
@@ -2456,16 +2464,16 @@ msgstr ""
 "<li><b>Все</b>: показывает все пакеты, то есть доступные, обновления и "
 "установленные.</li>"
 
-#: dnfdragora/helpinfo.py:200
+#: dnfdragora/helpinfo.py:201
 msgid "<h2>Search</h2>"
 msgstr "<h2>Поиск</h2>"
 
-#: dnfdragora/helpinfo.py:201
+#: dnfdragora/helpinfo.py:202
 #, python-format
 msgid "Pressing the <b>Search</b> button (magnifier icon) opens the %s "
 msgstr "Нажатие кнопки <b>Найти</b> (значок лупы) открывает %s "
 
-#: dnfdragora/helpinfo.py:202
+#: dnfdragora/helpinfo.py:203
 msgid ""
 "that provides full-featured package search. When a search is active the "
 "filter combobox is disabled "
@@ -2473,13 +2481,13 @@ msgstr ""
 "с расширенными возможностями поиска пакетов. Когда поиск активен, выпадающий "
 "список фильтров отключается, "
 
-#: dnfdragora/helpinfo.py:203
+#: dnfdragora/helpinfo.py:204
 msgid "and an info label shows the active search text or dependency query. "
 msgstr ""
 "а информационная метка отображает текст активного поиска или запрос "
 "зависимостей. "
 
-#: dnfdragora/helpinfo.py:204
+#: dnfdragora/helpinfo.py:205
 msgid ""
 "The <b>Clear search</b> button (eraser icon) next to the Search button "
 "resets all search state "
@@ -2487,11 +2495,11 @@ msgstr ""
 "Кнопка <b>Очистить поиск</b> (значок ластика) рядом с кнопкой поиска "
 "сбрасывает все состояния поиска "
 
-#: dnfdragora/helpinfo.py:205
+#: dnfdragora/helpinfo.py:206
 msgid "and re-enables the filter combobox.<br>"
 msgstr "и снова включает выпадающий список фильтров.<br>"
 
-#: dnfdragora/helpinfo.py:215
+#: dnfdragora/helpinfo.py:216
 msgid ""
 "This panel shows all the groups available to filter packages, if the Groups "
 "view is selected. The special group <i>Search</i> is added after a search is "
@@ -2501,7 +2509,7 @@ msgstr ""
 "если выбран режим просмотра «Группы». Специальная группа <i>Поиск</i> "
 "добавляется после выполнения поиска."
 
-#: dnfdragora/helpinfo.py:225
+#: dnfdragora/helpinfo.py:226
 msgid ""
 "This panel shows all the filtered packages with their basic information such "
 "as <i>name</i>, <i>summary</i>, <i>version</i>, <i>release</i>, "
@@ -2511,7 +2519,7 @@ msgstr ""
 "данными, в частности с <i>именем</i>, <i>резюме</i>, <i>версией</i>, "
 "<i>релизом</i>, <i>архитектурой</i>, <i>размером</i> и <i>статусом</i>."
 
-#: dnfdragora/helpinfo.py:226
+#: dnfdragora/helpinfo.py:227
 msgid ""
 "A checkbox for any packages is available to add related package to "
 "transaction for installing, updating or removing."
@@ -2519,7 +2527,7 @@ msgstr ""
 "Рядом с каждым пакетом можно поставить или снять галочку, чтобы отметить "
 "пакет для установки, обновления или удаления."
 
-#: dnfdragora/helpinfo.py:236
+#: dnfdragora/helpinfo.py:237
 msgid ""
 "This panel shows all the package information such as <i>description</i>, "
 "<i>URL</i>, <i>repository</i>, <i>requirements</i>, <i>file list</i>, and "
@@ -2529,7 +2537,7 @@ msgstr ""
 "<i>URL-адрес</i>, <i>репозиторий</i>, <i>зависимости</i>, <i>список файлов</"
 "i> и <i>журнал изменений</i>."
 
-#: dnfdragora/helpinfo.py:237
+#: dnfdragora/helpinfo.py:238
 msgid ""
 "<br><br><i>Note that changelog is not provided by dnfdaemon at the moment.</"
 "i>"
@@ -2537,11 +2545,11 @@ msgstr ""
 "<br><br><i>Обратите внимание, что журнал изменений в текущей версии "
 "dnfdaemon не предоставляется.</i>"
 
-#: dnfdragora/helpinfo.py:245
+#: dnfdragora/helpinfo.py:246
 msgid "Progress bar"
 msgstr "Панель прогресса"
 
-#: dnfdragora/helpinfo.py:247
+#: dnfdragora/helpinfo.py:248
 msgid ""
 "Progress bar shows dnfdragora operations progression such as transactions "
 "and caching data."
@@ -2549,11 +2557,11 @@ msgstr ""
 "Панель прогресса показывает ход выполнения операций dnfdragora, таких как "
 "транзакции и кэширование данных."
 
-#: dnfdragora/helpinfo.py:255
+#: dnfdragora/helpinfo.py:256
 msgid "Buttons line"
 msgstr "Строка кнопок"
 
-#: dnfdragora/helpinfo.py:257
+#: dnfdragora/helpinfo.py:258
 msgid ""
 "<ul><li><b>Apply</b>: when some packages are selected for installing or "
 "updating or deselected for uninstalling this button runs the transaction to "
@@ -2563,7 +2571,7 @@ msgstr ""
 "обновления, или сняты метки с пакетов для удаления, эта кнопка запускает "
 "выполнение соответствующей транзакции.</li>"
 
-#: dnfdragora/helpinfo.py:258
+#: dnfdragora/helpinfo.py:259
 msgid ""
 "<li><b>Select all</b>: if packages are filtered for updates only this button "
 "allows to select all the packages in one shot.</li>"
@@ -2571,15 +2579,15 @@ msgstr ""
 "<li><b>Выбрать все</b>: если пакеты фильтруются только по обновлениям, эта "
 "кнопка позволяет выбрать все пакеты за один раз.</li>"
 
-#: dnfdragora/helpinfo.py:259
+#: dnfdragora/helpinfo.py:260
 msgid "<li><b>Quit</b>: exits from dnfdragora.</li></ul>"
 msgstr "<li><b>Выйти:</b> выйти из dnfdragora.</li></ul>"
 
-#: dnfdragora/helpinfo.py:260
+#: dnfdragora/helpinfo.py:261
 msgid "<h2>Offline transaction confirmation</h2>"
 msgstr "<h2>Подтверждение автономной транзакции</h2>"
 
-#: dnfdragora/helpinfo.py:261
+#: dnfdragora/helpinfo.py:262
 msgid ""
 "When transaction confirmation is shown, you can enable <b>Offline</b> and "
 "choose <b>Reboot</b> or <b>Power off</b>. "
@@ -2587,7 +2595,7 @@ msgstr ""
 "Когда отображается подтверждение транзакции, вы можете включить пункт "
 "<b>Автономно</b> и выбрать <b>Перезагрузить</b> или <b>Выключить</b>. "
 
-#: dnfdragora/helpinfo.py:262
+#: dnfdragora/helpinfo.py:263
 msgid ""
 "dnfdragora schedules the offline transaction and shows a reminder to reboot "
 "or power off to continue at the next startup. "
@@ -2596,7 +2604,7 @@ msgstr ""
 "необходимости перезагрузки или выключения для продолжения при следующем "
 "запуске. "
 
-#: dnfdragora/helpinfo.py:263
+#: dnfdragora/helpinfo.py:264
 msgid ""
 "While offline scheduling is in progress, cancellation is disabled and the "
 "progress window stays open until scheduling is completed."
@@ -2604,7 +2612,7 @@ msgstr ""
 "Пока выполняется автономное планирование, отмена отключена, а окно "
 "выполнения остаётся открытым до завершения планирования."
 
-#: dnfdragora/helpinfo.py:273
+#: dnfdragora/helpinfo.py:274
 msgid ""
 "The History dialog shows packages that have been recently changed on the "
 "system by querying the dnf5daemon History API.<br><br>"
@@ -2612,16 +2620,16 @@ msgstr ""
 "Диалог журнала показывает пакеты, которые были недавно изменены в системе, "
 "путем запроса API журнала dnf5daemon.<br><br>"
 
-#: dnfdragora/helpinfo.py:274 dnfdragora/helpinfo.py:325
-#: dnfdragora/helpinfo.py:340 dnfdragora/helpinfo.py:359
+#: dnfdragora/helpinfo.py:275 dnfdragora/helpinfo.py:326
+#: dnfdragora/helpinfo.py:341 dnfdragora/helpinfo.py:360
 msgid "<h2>Opening the dialog</h2>"
 msgstr "<h2>Открытие диалога</h2>"
 
-#: dnfdragora/helpinfo.py:275
+#: dnfdragora/helpinfo.py:276
 msgid "Open the dialog from the menu bar: <b>Actions → History</b>.<br>"
 msgstr "Откройте диалог из строки меню: <b>Действия → Журнал</b>.<br>"
 
-#: dnfdragora/helpinfo.py:276 dnfdragora/helpinfo.py:327
+#: dnfdragora/helpinfo.py:277 dnfdragora/helpinfo.py:328
 msgid ""
 "The main dnfdragora window is disabled while the dialog is open to prevent "
 "unintended interactions.<br><br>"
@@ -2629,7 +2637,7 @@ msgstr ""
 "Главное окно dnfdragora отключается во время открытия диалога во избежание "
 "непредвиденных взаимодействий.<br><br>"
 
-#: dnfdragora/helpinfo.py:278
+#: dnfdragora/helpinfo.py:279
 msgid ""
 "The <b>Filters</b> section at the top of the dialog lets you narrow the "
 "results:<br>"
@@ -2637,7 +2645,7 @@ msgstr ""
 "Раздел <b>Фильтры</b> в верхней части диалога позволяет сузить результаты:"
 "<br>"
 
-#: dnfdragora/helpinfo.py:280
+#: dnfdragora/helpinfo.py:281
 msgid ""
 "<li><b>Since (YYYY-MM-DD)</b>: enter a date to show only packages changed on "
 "or after that date. "
@@ -2645,22 +2653,22 @@ msgstr ""
 "<li><b>С даты (ГГГГ-ММ-ДД)</b>: введите дату, чтобы отображать только "
 "пакеты, изменённые в этот день или после него. "
 
-#: dnfdragora/helpinfo.py:281
+#: dnfdragora/helpinfo.py:282
 msgid "Leave empty to retrieve all available history. "
 msgstr "Оставьте пустым для получения всей доступной истории. "
 
-#: dnfdragora/helpinfo.py:282
+#: dnfdragora/helpinfo.py:283
 msgid ""
 "The date is converted to a Unix timestamp before being sent to the daemon.</"
 "li>"
 msgstr ""
 "Дата преобразуется в метку времени Unix перед отправкой фоновой службе.</li>"
 
-#: dnfdragora/helpinfo.py:284
+#: dnfdragora/helpinfo.py:285
 msgid "<h2>Change type checkboxes</h2>"
 msgstr "<h2>Флажки типов изменений</h2>"
 
-#: dnfdragora/helpinfo.py:285
+#: dnfdragora/helpinfo.py:286
 msgid ""
 "Four checkboxes let you choose which kinds of package changes to include in "
 "the results:<br>"
@@ -2668,23 +2676,23 @@ msgstr ""
 "Четыре флажка позволяют выбрать, какие виды изменений пакетов включать в "
 "результаты:<br>"
 
-#: dnfdragora/helpinfo.py:287
+#: dnfdragora/helpinfo.py:288
 msgid "<li><b>Installed</b>: packages that were newly installed.</li>"
 msgstr ""
 "<li><b>Установленные</b>: пакеты, которые были установлены заново.</li>"
 
-#: dnfdragora/helpinfo.py:288
+#: dnfdragora/helpinfo.py:289
 msgid "<li><b>Removed</b>: packages that were removed from the system.</li>"
 msgstr "<li><b>Удалённые</b>: пакеты, которые были удалены из системы.</li>"
 
-#: dnfdragora/helpinfo.py:289
+#: dnfdragora/helpinfo.py:290
 msgid ""
 "<li><b>Upgraded</b>: packages that were upgraded to a newer version.</li>"
 msgstr ""
 "<li><b>Обновлённые</b>: пакеты, которые были обновлены до более новой версии."
 "</li>"
 
-#: dnfdragora/helpinfo.py:290
+#: dnfdragora/helpinfo.py:291
 msgid ""
 "<li><b>Downgraded</b>: packages that were downgraded to an older version.</"
 "li>"
@@ -2692,7 +2700,7 @@ msgstr ""
 "<li><b>Пониженные</b>: пакеты, у которых была понижена версия до более "
 "старой.</li>"
 
-#: dnfdragora/helpinfo.py:292
+#: dnfdragora/helpinfo.py:293
 msgid ""
 "Uncheck any type you are not interested in to reduce the number of rows "
 "shown.<br><br>"
@@ -2700,11 +2708,11 @@ msgstr ""
 "Снимите флажки с ненужных вам типов, чтобы уменьшить количество отображаемых "
 "строк.<br><br>"
 
-#: dnfdragora/helpinfo.py:293
+#: dnfdragora/helpinfo.py:294
 msgid "<h2>Advisory options</h2>"
 msgstr "<h2>Параметры бюллетеней</h2>"
 
-#: dnfdragora/helpinfo.py:295
+#: dnfdragora/helpinfo.py:296
 msgid ""
 "<li><b>Include advisories</b>: when checked, advisory information (security, "
 "bugfix, enhancement) is included where available.</li>"
@@ -2713,7 +2721,7 @@ msgstr ""
 "бюллетенях (безопасность, исправление ошибок, улучшения), где это доступно.</"
 "li>"
 
-#: dnfdragora/helpinfo.py:296
+#: dnfdragora/helpinfo.py:297
 msgid ""
 "<li><b>All advisories</b>: when checked together with <i>Include advisories</"
 "i>, all advisory types are returned rather than only the most relevant one "
@@ -2723,7 +2731,7 @@ msgstr ""
 "бюллетени</i>, возвращаются все типы бюллетеней, а не только наиболее "
 "подходящий для каждого пакета. "
 
-#: dnfdragora/helpinfo.py:297
+#: dnfdragora/helpinfo.py:298
 msgid ""
 "This option is automatically disabled when <i>Include advisories</i> is "
 "unchecked.</li>"
@@ -2731,31 +2739,31 @@ msgstr ""
 "Этот параметр автоматически отключается, если не отмечен пункт <i>Включать "
 "бюллетени</i>.</li>"
 
-#: dnfdragora/helpinfo.py:299 dnfdragora/helpinfo.py:363
+#: dnfdragora/helpinfo.py:300 dnfdragora/helpinfo.py:364
 msgid "<h2>Results table</h2>"
 msgstr "<h2>Таблица результатов</h2>"
 
-#: dnfdragora/helpinfo.py:300
+#: dnfdragora/helpinfo.py:301
 msgid ""
 "The table shows one row per changed package with the following columns:<br>"
 msgstr ""
 "В таблице отображается по одной строке на каждый изменённый пакет со "
 "следующими столбцами:<br>"
 
-#: dnfdragora/helpinfo.py:302
+#: dnfdragora/helpinfo.py:303
 msgid "<li><b>Name</b>: the package name.</li>"
 msgstr "<li><b>Имя</b>: имя пакета.</li>"
 
-#: dnfdragora/helpinfo.py:303
+#: dnfdragora/helpinfo.py:304
 msgid ""
 "<li><b>EVR</b>: epoch:version-release of the new (installed) version.</li>"
 msgstr "<li><b>EVR</b>: эпоха:версия-релиз новой (установленной) версии.</li>"
 
-#: dnfdragora/helpinfo.py:304
+#: dnfdragora/helpinfo.py:305
 msgid "<li><b>Arch</b>: the package architecture.</li>"
 msgstr "<li><b>Архитектура</b>: архитектура пакета.</li>"
 
-#: dnfdragora/helpinfo.py:305
+#: dnfdragora/helpinfo.py:306
 msgid ""
 "<li><b>Action</b>: one of <i>installed</i>, <i>removed</i>, <i>upgraded</i>, "
 "or <i>downgraded</i>.</li>"
@@ -2763,17 +2771,17 @@ msgstr ""
 "<li><b>Действие</b>: одно из значений: <i>установлено</i>, <i>удалено</i>, "
 "<i>обновлено</i> или <i>понижено</i>.</li>"
 
-#: dnfdragora/helpinfo.py:306
+#: dnfdragora/helpinfo.py:307
 msgid ""
 "<li><b>Date</b>: the date and time of the transaction (YYYY-MM-DD HH:MM).</"
 "li>"
 msgstr "<li><b>Дата</b>: дата и время транзакции (ГГГГ-ММ-ДД ЧЧ:ММ).</li>"
 
-#: dnfdragora/helpinfo.py:307
+#: dnfdragora/helpinfo.py:308
 msgid "<li><b>Summary</b>: a short description of the package.</li>"
 msgstr "<li><b>Описание</b>: краткое описание пакета.</li>"
 
-#: dnfdragora/helpinfo.py:309
+#: dnfdragora/helpinfo.py:310
 msgid ""
 "If no packages match the current filters a <i>No results</i> row is shown."
 "<br>"
@@ -2781,7 +2789,7 @@ msgstr ""
 "Если ни один пакет не соответствует текущим фильтрам, отображается строка "
 "<i>Нет результатов</i>.<br>"
 
-#: dnfdragora/helpinfo.py:310
+#: dnfdragora/helpinfo.py:311
 msgid ""
 "If the daemon call fails the error message is displayed in the table so you "
 "can diagnose the problem.<br><br>"
@@ -2789,11 +2797,11 @@ msgstr ""
 "Если вызов фоновой службы завершается ошибкой, в таблице отображается "
 "сообщение об ошибке, чтобы вы могли диагностировать проблему.<br><br>"
 
-#: dnfdragora/helpinfo.py:311
+#: dnfdragora/helpinfo.py:312
 msgid "<h2>Refresh button</h2>"
 msgstr "<h2>Кнопка «Обновить»</h2>"
 
-#: dnfdragora/helpinfo.py:312
+#: dnfdragora/helpinfo.py:313
 msgid ""
 "Press <b>Refresh</b> to re-query the daemon with the current filter "
 "settings. "
@@ -2801,16 +2809,16 @@ msgstr ""
 "Нажмите <b>Обновить</b>, чтобы повторно запросить фоновую службу с текущими "
 "настройками фильтра. "
 
-#: dnfdragora/helpinfo.py:313
+#: dnfdragora/helpinfo.py:314
 msgid "The dialog also queries automatically when it first opens.<br><br>"
 msgstr ""
 "Диалог также выполняет запрос автоматически при первом открытии.<br><br>"
 
-#: dnfdragora/helpinfo.py:314
+#: dnfdragora/helpinfo.py:315
 msgid "<h2>Close button</h2>"
 msgstr "<h2>Кнопка «Закрыть»</h2>"
 
-#: dnfdragora/helpinfo.py:315
+#: dnfdragora/helpinfo.py:316
 msgid ""
 "Press <b>Close</b> (or the window close button) to dismiss the dialog and "
 "return to the main window.<br>"
@@ -2818,7 +2826,7 @@ msgstr ""
 "Нажмите <b>Закрыть</b> (или кнопку закрытия окна), чтобы закрыть диалог и "
 "вернуться в главное окно.<br>"
 
-#: dnfdragora/helpinfo.py:324
+#: dnfdragora/helpinfo.py:325
 msgid ""
 "The Offline transactions dialog shows the current offline transaction status "
 "reported by dnf5daemon.<br><br>"
@@ -2826,17 +2834,17 @@ msgstr ""
 "Диалог автономных транзакций отображает текущий статус автономной "
 "транзакции, сообщаемый dnf5daemon.<br><br>"
 
-#: dnfdragora/helpinfo.py:326
+#: dnfdragora/helpinfo.py:327
 msgid ""
 "Open the dialog from the menu bar: <b>Actions → Offline transactions</b>.<br>"
 msgstr ""
 "Откройте диалог из строки меню: <b>Действия → Автономные транзакции</b>.<br>"
 
-#: dnfdragora/helpinfo.py:328
+#: dnfdragora/helpinfo.py:329
 msgid "<h2>Status and actions</h2>"
 msgstr "<h2>Статус и действия</h2>"
 
-#: dnfdragora/helpinfo.py:329
+#: dnfdragora/helpinfo.py:330
 msgid ""
 "Press <b>Refresh</b> to reload the current offline status. If an offline "
 "transaction is pending, you can choose <b>Reboot</b> or <b>Power off</b> and "
@@ -2849,7 +2857,7 @@ msgstr ""
 "по завершении, или нажать <b>Очистить</b>, чтобы удалить запланированные "
 "данные автономной транзакции.<br>"
 
-#: dnfdragora/helpinfo.py:339
+#: dnfdragora/helpinfo.py:340
 msgid ""
 "The System upgrade dialog prepares a distribution upgrade transaction for "
 "offline execution at reboot using dnf5daemon.<br><br>"
@@ -2857,12 +2865,12 @@ msgstr ""
 "Диалог обновления системы подготавливает транзакцию обновления дистрибутива "
 "для автономного выполнения при перезагрузке с помощью dnf5daemon.<br><br>"
 
-#: dnfdragora/helpinfo.py:341
+#: dnfdragora/helpinfo.py:342
 msgid "Open the dialog from the menu bar: <b>Actions → System upgrade</b>.<br>"
 msgstr ""
 "Откройте диалог из строки меню: <b>Действия → Обновление системы</b>.<br>"
 
-#: dnfdragora/helpinfo.py:342
+#: dnfdragora/helpinfo.py:343
 msgid ""
 "<b>Note:</b> this menu is available only on systems where systemd is running."
 "<br><br>"
@@ -2870,11 +2878,11 @@ msgstr ""
 "<b>Примечание:</b> этот пункт меню доступен только в системах, где запущен "
 "systemd.<br><br>"
 
-#: dnfdragora/helpinfo.py:343
+#: dnfdragora/helpinfo.py:344
 msgid "<h2>Safety and confirmation</h2>"
 msgstr "<h2>Безопасность и подтверждение</h2>"
 
-#: dnfdragora/helpinfo.py:344
+#: dnfdragora/helpinfo.py:345
 msgid ""
 "The dialog starts with a warning and keeps advanced options hidden by "
 "default. "
@@ -2882,7 +2890,7 @@ msgstr ""
 "Диалог начинается с предупреждения и по умолчанию скрывает расширенные "
 "параметры. "
 
-#: dnfdragora/helpinfo.py:345
+#: dnfdragora/helpinfo.py:346
 msgid ""
 "Enable the acknowledgement checkbox to open the options frame and proceed "
 "only if you fully understand the risks.<br><br>"
@@ -2890,11 +2898,11 @@ msgstr ""
 "Включите флажок подтверждения, чтобы открыть панель параметров, и "
 "продолжайте только в том случае, если вы полностью понимаете риски.<br><br>"
 
-#: dnfdragora/helpinfo.py:346
+#: dnfdragora/helpinfo.py:347
 msgid "<h2>Releasever option</h2>"
 msgstr "<h2>Параметр релиза (releasever)</h2>"
 
-#: dnfdragora/helpinfo.py:347
+#: dnfdragora/helpinfo.py:348
 msgid ""
 "Enter the target <i>releasever</i> exactly as expected by repositories "
 "metadata (for example development values such as <i>cauldron</i> or "
@@ -2904,11 +2912,11 @@ msgstr ""
 "метаданных репозиториев (например, значения разработки, такие как "
 "<i>cauldron</i> или <i>rawhide</i>, где применимо).<br><br>"
 
-#: dnfdragora/helpinfo.py:348
+#: dnfdragora/helpinfo.py:349
 msgid "<h2>Execution flow</h2>"
 msgstr "<h2>Ход выполнения</h2>"
 
-#: dnfdragora/helpinfo.py:349
+#: dnfdragora/helpinfo.py:350
 msgid ""
 "After confirmation, dnfdragora reopens the daemon session with the chosen "
 "releasever, prepares system-upgrade in <i>distrosync</i> mode with "
@@ -2921,7 +2929,7 @@ msgstr ""
 "зависимости с помощью allow-erasing, а затем планирует автономную транзакцию "
 "и устанавливает перезагрузку в качестве действия по завершении.<br>"
 
-#: dnfdragora/helpinfo.py:358
+#: dnfdragora/helpinfo.py:359
 msgid ""
 "The Advisory information dialog queries dnf5daemon advisory metadata and "
 "shows matching advisories in a table.<br><br>"
@@ -2929,7 +2937,7 @@ msgstr ""
 "Диалог информации о бюллетенях запрашивает метаданные бюллетеней у "
 "dnf5daemon и отображает подходящие бюллетени в таблице.<br><br>"
 
-#: dnfdragora/helpinfo.py:360
+#: dnfdragora/helpinfo.py:361
 msgid ""
 "Open the dialog from the menu bar: <b>Actions → Advisory information</b>."
 "<br><br>"
@@ -2937,7 +2945,7 @@ msgstr ""
 "Откройте диалог из строки меню: <b>Действия → Информация о бюллетенях</b>."
 "<br><br>"
 
-#: dnfdragora/helpinfo.py:362
+#: dnfdragora/helpinfo.py:363
 msgid ""
 "Use the filter area to narrow results by availability, advisory IDs, package "
 "name patterns, Bugzilla IDs, CVE IDs, advisory types, severities, and "
@@ -2948,7 +2956,7 @@ msgstr ""
 "идентификаторам CVE, типам бюллетеней, критичности и переключателям для "
 "бюллетеней, содержащих ссылки на CVE/Bugzilla.<br><br>"
 
-#: dnfdragora/helpinfo.py:364
+#: dnfdragora/helpinfo.py:365
 msgid ""
 "The main table shows <b>Advisory ID</b>, <b>Type</b>, <b>Severity</b>, and "
 "<b>Title</b> for each advisory returned by the daemon.<br><br>"
@@ -2957,11 +2965,11 @@ msgstr ""
 "<b>Критичность</b> и <b>Заголовок</b> для каждого бюллетеня, возвращённого "
 "фоновой службой.<br><br>"
 
-#: dnfdragora/helpinfo.py:365
+#: dnfdragora/helpinfo.py:366
 msgid "<h2>Selected advisory details</h2>"
 msgstr "<h2>Детали выбранного бюллетеня</h2>"
 
-#: dnfdragora/helpinfo.py:366
+#: dnfdragora/helpinfo.py:367
 msgid ""
 "Selecting a row updates the details table with available fields such as "
 "vendor, status, description, message, collections, and references.<br><br>"
@@ -2969,11 +2977,11 @@ msgstr ""
 "Выбор строки обновляет таблицу сведений доступными полями, такими как "
 "поставщик, статус, описание, сообщение, коллекции и ссылки.<br><br>"
 
-#: dnfdragora/helpinfo.py:367
+#: dnfdragora/helpinfo.py:368
 msgid "<h2>Refresh and Close</h2>"
 msgstr "<h2>Обновить и закрыть</h2>"
 
-#: dnfdragora/helpinfo.py:368
+#: dnfdragora/helpinfo.py:369
 msgid ""
 "Press <b>Refresh</b> to run the query with current filters, or <b>Close</b> "
 "to dismiss the dialog and return to the main window.<br>"
@@ -3316,62 +3324,62 @@ msgstr "Лог сохранён в %(path)s"
 msgid "Saving log failed: %(err)s"
 msgstr "Не удалось сохранить лог: %(err)s"
 
-#: dnfdragora/ui.py:237
+#: dnfdragora/ui.py:241
 msgid "No transaction found"
 msgstr "Транзакция не найдена"
 
-#: dnfdragora/ui.py:247
+#: dnfdragora/ui.py:251
 msgid "Update information"
 msgstr "Информация об обновлении"
 
-#: dnfdragora/ui.py:248
+#: dnfdragora/ui.py:252
 msgid "File list"
 msgstr "Список файлов"
 
-#: dnfdragora/ui.py:249
+#: dnfdragora/ui.py:253
 msgid "Changelog"
 msgstr "Журнал изменений"
 
-#: dnfdragora/ui.py:250
+#: dnfdragora/ui.py:254
 msgid "Requirements"
 msgstr "Зависимости"
 
-#: dnfdragora/ui.py:330
+#: dnfdragora/ui.py:335
 msgid ""
 "dnfdragora is a DNF5 daemon frontend that works using GTK, ncurses and QT"
 msgstr ""
 "dnfdragora — это графический интерфейс демона DNF5, работающий с "
 "использованием GTK, ncurses и QT"
 
-#: dnfdragora/ui.py:332
+#: dnfdragora/ui.py:337
 msgid "Developers"
 msgstr "Разработчики"
 
-#: dnfdragora/ui.py:338
+#: dnfdragora/ui.py:343
 msgid "Current developers and maintainers"
 msgstr "Текущие разработчики и сопровождающие"
 
-#: dnfdragora/ui.py:344
+#: dnfdragora/ui.py:349
 msgid "Translations"
 msgstr "Переводы"
 
-#: dnfdragora/ui.py:348
+#: dnfdragora/ui.py:353
 msgid "Contributors"
 msgstr "Участники разработки"
 
-#: dnfdragora/ui.py:357
+#: dnfdragora/ui.py:362
 msgid "Project Links"
 msgstr "Ссылки на проект"
 
-#: dnfdragora/ui.py:362
+#: dnfdragora/ui.py:367
 msgid "Report Issues or Improvements"
 msgstr "Сообщить об ошибках или предложить улучшения"
 
-#: dnfdragora/ui.py:380
+#: dnfdragora/ui.py:385
 msgid "Logging directory not found"
 msgstr "Каталог для ведения журнала не найден"
 
-#: dnfdragora/ui.py:382
+#: dnfdragora/ui.py:387
 #, python-format
 msgid ""
 "The configured log directory <b>%s</b> does not exist.<br>Logging is "
@@ -3382,7 +3390,7 @@ msgstr ""
 "отключено для этого сеанса.<br>Пожалуйста, обновите каталог журнала в меню "
 "<i>Параметры &rarr; Настройки пользователя</i>."
 
-#: dnfdragora/ui.py:393
+#: dnfdragora/ui.py:398
 #, python-format
 msgid ""
 "Error connecting to dnfdaemon service.                              \n"
@@ -3397,212 +3405,212 @@ msgstr ""
 "\n"
 "Подробности ошибки: %s"
 
-#: dnfdragora/ui.py:524
+#: dnfdragora/ui.py:632
 msgid "Software Management - dnfdragora"
 msgstr "Управление программами - dnfdragora"
 
-#: dnfdragora/ui.py:595
+#: dnfdragora/ui.py:719
 msgid "Release"
 msgstr "Релиз"
 
-#: dnfdragora/ui.py:595
+#: dnfdragora/ui.py:719
 msgid "Version"
 msgstr "Версия"
 
-#: dnfdragora/ui.py:610
+#: dnfdragora/ui.py:734
 msgid "Package list"
 msgstr "Список пакетов"
 
-#: dnfdragora/ui.py:616
+#: dnfdragora/ui.py:740
 msgid "Not installed"
 msgstr "Не установлено"
 
-#: dnfdragora/ui.py:617
+#: dnfdragora/ui.py:741
 msgid "To update"
 msgstr "Обновление"
 
-#: dnfdragora/ui.py:618
+#: dnfdragora/ui.py:742
 msgid "Desktop Applications"
 msgstr "Настольные приложения"
 
-#: dnfdragora/ui.py:624
+#: dnfdragora/ui.py:748
 #, python-format
 msgid "Show %s and noarch only"
 msgstr "Показывать только %s и noarch"
 
-#: dnfdragora/ui.py:630
+#: dnfdragora/ui.py:754
 msgid "Groups"
 msgstr "Группы"
 
-#: dnfdragora/ui.py:635
+#: dnfdragora/ui.py:759
 msgid "Grouping packages"
 msgstr "Группировка пакетов"
 
-#: dnfdragora/ui.py:668
+#: dnfdragora/ui.py:792
 msgid "Filtering packages"
 msgstr "Фильтрация пакетов"
 
-#: dnfdragora/ui.py:693
+#: dnfdragora/ui.py:817
 msgid "Open search dialog"
 msgstr "Открыть диалоговое окно поиска"
 
-#: dnfdragora/ui.py:695
+#: dnfdragora/ui.py:819
 msgid "&Clear search"
 msgstr "&Очистить поиск"
 
-#: dnfdragora/ui.py:696
+#: dnfdragora/ui.py:820
 msgid "Clear current search"
 msgstr "Очистить текущий поиск"
 
-#: dnfdragora/ui.py:711
+#: dnfdragora/ui.py:835
 msgid "Sel&ect all"
 msgstr "&Выбрать все"
 
-#: dnfdragora/ui.py:713
+#: dnfdragora/ui.py:837
 msgid "Select all the update packages"
 msgstr "Выбрать все обновляемые пакеты"
 
-#: dnfdragora/ui.py:718 dnfdragora/ui.py:737
+#: dnfdragora/ui.py:842 dnfdragora/ui.py:861
 msgid "&Quit"
 msgstr "&Выход"
 
-#: dnfdragora/ui.py:720
+#: dnfdragora/ui.py:844
 msgid "Quit the application"
 msgstr "Выйти из приложения"
 
-#: dnfdragora/ui.py:730
+#: dnfdragora/ui.py:854
 msgid "&File"
 msgstr "&Файл"
 
-#: dnfdragora/ui.py:733
+#: dnfdragora/ui.py:857
 msgid "Reset the selection"
 msgstr "Очистить выбор"
 
-#: dnfdragora/ui.py:734
+#: dnfdragora/ui.py:858
 msgid "Refresh Metadata"
 msgstr "Обновить метаданные"
 
-#: dnfdragora/ui.py:735
+#: dnfdragora/ui.py:859
 msgid "Repositories"
 msgstr "Репозитории"
 
-#: dnfdragora/ui.py:741
+#: dnfdragora/ui.py:865
 msgid "&Actions"
 msgstr "&Действия"
 
-#: dnfdragora/ui.py:744
+#: dnfdragora/ui.py:868
 msgid "&Action on packages"
 msgstr "&Действие над пакетами"
 
-#: dnfdragora/ui.py:745
+#: dnfdragora/ui.py:869
 msgid "&Update All"
 msgstr "&Обновить всё"
 
-#: dnfdragora/ui.py:746
+#: dnfdragora/ui.py:870
 msgid "&History"
 msgstr "&История"
 
-#: dnfdragora/ui.py:754
+#: dnfdragora/ui.py:878
 msgid "&Options"
 msgstr "&Параметры"
 
-#: dnfdragora/ui.py:757
+#: dnfdragora/ui.py:881
 msgid "User preferences"
 msgstr "Пользовательские настройки"
 
-#: dnfdragora/ui.py:763
+#: dnfdragora/ui.py:887
 msgid "E&xtra"
 msgstr ""
 
-#: dnfdragora/ui.py:778
+#: dnfdragora/ui.py:902
 msgid "&Help"
 msgstr "По&мощь"
 
-#: dnfdragora/ui.py:781
+#: dnfdragora/ui.py:905
 msgid "Manual"
 msgstr "Руководство"
 
-#: dnfdragora/ui.py:783
+#: dnfdragora/ui.py:907
 msgid "&About"
 msgstr "О п&рограмме"
 
-#: dnfdragora/ui.py:816
+#: dnfdragora/ui.py:940
 msgid "update"
 msgstr "обновить"
 
-#: dnfdragora/ui.py:819
+#: dnfdragora/ui.py:943
 msgid "locked"
 msgstr "заблокирован"
 
-#: dnfdragora/ui.py:1094
+#: dnfdragora/ui.py:1218
 #, python-format
 msgid "[ Refreshing search: %s ]"
 msgstr "[ Обновление поиска: %s ]"
 
-#: dnfdragora/ui.py:1096
+#: dnfdragora/ui.py:1220
 #, python-format
 msgid "[ Refreshing dependency search: %s ]"
 msgstr "[ Обновление поиска зависимостей: %s ]"
 
-#: dnfdragora/ui.py:1099
+#: dnfdragora/ui.py:1223
 #, python-format
 msgid "[ Search: %s ]"
 msgstr "[ Поиск: %s ]"
 
-#: dnfdragora/ui.py:1101
+#: dnfdragora/ui.py:1225
 #, python-format
 msgid "[ Dependency search: %s ]"
 msgstr "[ Поиск зависимостей: %s ]"
 
-#: dnfdragora/ui.py:1373
+#: dnfdragora/ui.py:1497
 msgid "Missing information"
 msgstr "Отсутствует информация"
 
-#: dnfdragora/ui.py:1399
+#: dnfdragora/ui.py:1523
 msgid "Repository"
 msgstr "Репозиторий"
 
-#: dnfdragora/ui.py:1783
+#: dnfdragora/ui.py:1938
 msgid "&Downgrade"
 msgstr "&Понизить"
 
-#: dnfdragora/ui.py:1786
+#: dnfdragora/ui.py:1941
 msgid "&Reinstall"
 msgstr "Переус&тановить"
 
-#: dnfdragora/ui.py:1789
+#: dnfdragora/ui.py:1944
 msgid "&Distro Sync"
 msgstr "Син&хронизировать дистрибутив"
 
-#: dnfdragora/ui.py:1867 dnfdragora/ui.py:1890 dnfdragora/ui.py:1910
+#: dnfdragora/ui.py:2050 dnfdragora/ui.py:2073 dnfdragora/ui.py:2093
 msgid "Plugin Error"
 msgstr ""
 
-#: dnfdragora/ui.py:1868
+#: dnfdragora/ui.py:2051
 #, python-brace-format
 msgid "Failed to load plugin {0}"
 msgstr ""
 
-#: dnfdragora/ui.py:1891
+#: dnfdragora/ui.py:2074
 #, python-brace-format
 msgid "Plugin {0} dialog missing run() method"
 msgstr ""
 
-#: dnfdragora/ui.py:1911
+#: dnfdragora/ui.py:2094
 #, python-brace-format
 msgid "Error running plugin {0}: {1}"
 msgstr ""
 
-#: dnfdragora/ui.py:2038
+#: dnfdragora/ui.py:2221
 #, python-format
 msgid "Package %s cannot be removed"
 msgstr "Пакет %s не может быть удалён"
 
-#: dnfdragora/ui.py:2038
+#: dnfdragora/ui.py:2221
 msgid "Protected package selected"
 msgstr "Выбран защищённый пакет"
 
-#: dnfdragora/ui.py:2233
+#: dnfdragora/ui.py:2416
 msgid ""
 "System upgrade requires systemd because execution is scheduled offline for "
 "reboot."
@@ -3610,11 +3618,11 @@ msgstr ""
 "Для обновления системы требуется systemd, так как его выполнение "
 "запланировано автономно при перезагрузке."
 
-#: dnfdragora/ui.py:2253
+#: dnfdragora/ui.py:2436
 msgid "System upgrade confirmation"
 msgstr "Подтверждение обновления системы"
 
-#: dnfdragora/ui.py:2254
+#: dnfdragora/ui.py:2437
 #, python-format
 msgid ""
 "Are you sure you want to continue with system upgrade to releasever \"%s\"?"
@@ -3622,65 +3630,65 @@ msgstr ""
 "Вы действительно хотите продолжить обновление системы до версии (releasever) "
 "\"%s\"?"
 
-#: dnfdragora/ui.py:2271
+#: dnfdragora/ui.py:2454
 msgid "Preparing system upgrade session"
 msgstr "Подготовка сеанса обновления системы"
 
-#: dnfdragora/ui.py:2278
+#: dnfdragora/ui.py:2461
 msgid "Creating system upgrade transaction"
 msgstr "Создание транзакции обновления системы"
 
-#: dnfdragora/ui.py:2288 dnfdragora/ui.py:2316
+#: dnfdragora/ui.py:2471 dnfdragora/ui.py:2499
 msgid "System upgrade error"
 msgstr "Ошибка обновления системы"
 
-#: dnfdragora/ui.py:2290
+#: dnfdragora/ui.py:2473
 #, python-format
 msgid "System upgrade resolve failed:<br>%s"
 msgstr "Не удалось разрешить зависимости при обновлении системы:<br>%s"
 
-#: dnfdragora/ui.py:2309
+#: dnfdragora/ui.py:2492
 msgid "Scheduling offline system upgrade"
 msgstr "Планирование автономного обновления системы"
 
-#: dnfdragora/ui.py:2318
+#: dnfdragora/ui.py:2501
 #, python-format
 msgid "System upgrade failed: %s"
 msgstr "Ошибка обновления системы: %s"
 
-#: dnfdragora/ui.py:2493
+#: dnfdragora/ui.py:2684
 msgid "Unknown transaction error"
 msgstr ""
 
-#: dnfdragora/ui.py:2504
+#: dnfdragora/ui.py:2695
 #, python-format
 msgid "Transaction aborted: %(err)s"
 msgstr ""
 
-#: dnfdragora/ui.py:2509 dnfdragora/ui.py:3359
+#: dnfdragora/ui.py:2700 dnfdragora/ui.py:3550
 #, python-format
 msgid "Error in status %(status)s on %(event)s"
 msgstr "Ошибка в статусе %(status)s при %(event)s"
 
-#: dnfdragora/ui.py:2537 dnfdragora/ui.py:2557 dnfdragora/ui.py:2572
-#: dnfdragora/ui.py:2587 dnfdragora/ui.py:2601
+#: dnfdragora/ui.py:2728 dnfdragora/ui.py:2748 dnfdragora/ui.py:2763
+#: dnfdragora/ui.py:2778 dnfdragora/ui.py:2792
 msgid "Offline transaction warning"
 msgstr "Предупреждение об автономной транзакции"
 
-#: dnfdragora/ui.py:2539
+#: dnfdragora/ui.py:2730
 msgid ""
 "Offline transaction was requested, but backend Offline APIs are not "
 "available."
 msgstr ""
 "Была запрошена автономная транзакция, но автономные API бэкенда недоступны."
 
-#: dnfdragora/ui.py:2559
+#: dnfdragora/ui.py:2750
 #, python-format
 msgid "Offline transaction was requested, but status verification failed: %s"
 msgstr ""
 "Была запрошена автономная транзакция, но проверка статуса не удалась: %s"
 
-#: dnfdragora/ui.py:2574
+#: dnfdragora/ui.py:2765
 msgid ""
 "Offline transaction was requested, but no pending offline transaction was "
 "detected."
@@ -3688,18 +3696,18 @@ msgstr ""
 "Была запрошена автономная транзакция, но ожидающих автономных транзакций не "
 "обнаружено."
 
-#: dnfdragora/ui.py:2589 dnfdragora/ui.py:2603
+#: dnfdragora/ui.py:2780 dnfdragora/ui.py:2794
 #, python-format
 msgid "Offline transaction was created, but setting finish action failed: %s"
 msgstr ""
 "Автономная транзакция создана, но не удалось установить действие завершения: "
 "%s"
 
-#: dnfdragora/ui.py:2625
+#: dnfdragora/ui.py:2816
 msgid "Backend busy"
 msgstr "Бэкенд занят"
 
-#: dnfdragora/ui.py:2627
+#: dnfdragora/ui.py:2818
 msgid ""
 "The backend is busy processing the transaction. The operation will continue "
 "and progress events will still be tracked."
@@ -3707,103 +3715,103 @@ msgstr ""
 "В данный момент бэкенд занят обработкой транзакции. Операция будет "
 "продолжена, и отслеживание хода выполнения продолжится."
 
-#: dnfdragora/ui.py:2663
+#: dnfdragora/ui.py:2854
 #, python-format
 msgid "Unknown action %(action)s on %(name)s"
 msgstr "Неизвестное действие %(action)s над %(name)s"
 
-#: dnfdragora/ui.py:2695
+#: dnfdragora/ui.py:2886
 msgid "Transaction verification"
 msgstr "Проверка транзакции"
 
-#: dnfdragora/ui.py:2751
+#: dnfdragora/ui.py:2942
 #, python-format
 msgid "Transaction for package <%(nevra)s> started"
 msgstr "Транзакция для пакета <%(nevra)s> начата"
 
-#: dnfdragora/ui.py:2770
+#: dnfdragora/ui.py:2961
 #, python-format
 msgid "Transaction for package <%(nevra)s> in progress"
 msgstr "Транзакция для пакета <%(nevra)s> в процессе"
 
-#: dnfdragora/ui.py:2809
+#: dnfdragora/ui.py:3000
 #, python-format
 msgid "Transaction in progress: <%(nevra)s> starts"
 msgstr "Выполняется транзакция: начинается <%(nevra)s>"
 
-#: dnfdragora/ui.py:2828 dnfdragora/ui.py:2849
+#: dnfdragora/ui.py:3019 dnfdragora/ui.py:3040
 msgid "Preparation of transaction"
 msgstr "Подготовка транзакции"
 
-#: dnfdragora/ui.py:2889
+#: dnfdragora/ui.py:3080
 #, python-format
 msgid "Scriptlet <%(nevra)s> started"
 msgstr "Скриптлет <%(nevra)s> запущен"
 
-#: dnfdragora/ui.py:2978
+#: dnfdragora/ui.py:3169
 msgid "Unknown"
 msgstr "Неизвестно"
 
-#: dnfdragora/ui.py:3010
+#: dnfdragora/ui.py:3201
 #, python-format
 msgid "Start downloading [%(count_files)d] - file %(id)s - %(description)s ..."
 msgstr "Начата загрузка [%(count_files)d] - файл %(id)s - %(description)s ..."
 
-#: dnfdragora/ui.py:3047
+#: dnfdragora/ui.py:3238
 #, python-format
 msgid "Downloading file %(id)s - %(description)s in progress"
 msgstr "Загрузка файла %(id)s - в процессе %(description)s"
 
-#: dnfdragora/ui.py:3150
+#: dnfdragora/ui.py:3341
 msgid "Caching updates"
 msgstr "Кэширование обновлений"
 
-#: dnfdragora/ui.py:3153
+#: dnfdragora/ui.py:3344
 msgid "Caching installed"
 msgstr "Кэширование установленных пакетов"
 
-#: dnfdragora/ui.py:3157
+#: dnfdragora/ui.py:3348
 msgid "Caching available"
 msgstr "Кэширование доступных к установке пакетов"
 
-#: dnfdragora/ui.py:3212
+#: dnfdragora/ui.py:3403
 msgid "Creating packages cache"
 msgstr "Создание кэша пакетов"
 
-#: dnfdragora/ui.py:3233
+#: dnfdragora/ui.py:3424
 msgid "Transaction with warnings"
 msgstr "Операция с предупреждениями"
 
-#: dnfdragora/ui.py:3277 dnfdragora/ui.py:3326
+#: dnfdragora/ui.py:3468 dnfdragora/ui.py:3517
 msgid "Build Transaction error"
 msgstr "Ошибка создания транзакции"
 
-#: dnfdragora/ui.py:3319
+#: dnfdragora/ui.py:3510
 msgid "Applying changes to the system"
 msgstr "Применение изменений к системе"
 
-#: dnfdragora/ui.py:3555
+#: dnfdragora/ui.py:3746
 msgid "Search error using regular expression"
 msgstr "Ошибка поиска по регулярному выражению"
 
-#: dnfdragora/updater.py:147 dnfdragora/updater.py:492
-#: dnfdragora/updater.py:494
+#: dnfdragora/updater.py:151 dnfdragora/updater.py:496
+#: dnfdragora/updater.py:498
 msgid "Update"
 msgstr "Обновить"
 
-#: dnfdragora/updater.py:149
+#: dnfdragora/updater.py:153
 msgid "Open dnfdragora dialog"
 msgstr "Открыть диалоговое окно dnfdragora"
 
-#: dnfdragora/updater.py:152
+#: dnfdragora/updater.py:156
 msgid "Check for updates"
 msgstr "Проверить обновления"
 
-#: dnfdragora/updater.py:159 dnfdragora/updater.py:764
+#: dnfdragora/updater.py:163 dnfdragora/updater.py:787
 msgid "Exit"
 msgstr "Выход"
 
-#: dnfdragora/updater.py:185
+#: dnfdragora/updater.py:189
 msgid ""
 "Error connecting to dnfdaemon service.\n"
 "Please check that dnfdaemon is installed and running and try again."
@@ -3812,42 +3820,42 @@ msgstr ""
 "Пожалуйста, убедитесь, что служба dnfdaemon установлена и запущена, и "
 "повторите попытку."
 
-#: dnfdragora/updater.py:187
+#: dnfdragora/updater.py:191
 msgid "dnfdragora-updater failure"
 msgstr "Сбой dnfdragora-updater"
 
-#: dnfdragora/updater.py:580
+#: dnfdragora/updater.py:584
 #, python-format
 msgid "%d updates available"
 msgstr ""
 
-#: dnfdragora/updater.py:593
+#: dnfdragora/updater.py:597
 #, python-format
 msgid "%s - %d updates available."
 msgstr "%s - доступно обновлений: %d."
 
-#: dnfdragora/updater.py:603
+#: dnfdragora/updater.py:607
 msgid "No updates available"
 msgstr "Обновлений нет"
 
-#: dnfdragora/updater.py:729
+#: dnfdragora/updater.py:752
 msgid "Extra plugins"
 msgstr ""
 
-#: dnfdragora/updater.py:813
+#: dnfdragora/updater.py:836
 #, python-format
 msgid "Error running plugin: %s"
 msgstr ""
 
-#: dnfdragora/updater.py:983
+#: dnfdragora/updater.py:1049
 msgid "Error launching dnfdragora dialog"
 msgstr "Ошибка запуска диалогового окна dnfdragora"
 
-#: dnfdragora/updater.py:985
+#: dnfdragora/updater.py:1051
 msgid "Running dnfdragora failure"
 msgstr "Не удалось запустить dnfdragora"
 
-#: dnfdragora/updater.py:1070 dnfdragora/updater.py:1204
+#: dnfdragora/updater.py:1136 dnfdragora/updater.py:1270
 #, python-format
 msgid "Exception caught: [%s]"
 msgstr "Получено сообщение об исключении: [%s]"
@@ -3896,3 +3904,12 @@ msgstr "Главное окно"
 #, python-format
 #~ msgid "%d updates available."
 #~ msgstr "Доступные обновления (%d)."
+
+#~ msgid ""
+#~ "<li><b>Do not show groups view</b>: filtering by groups could require CPU "
+#~ "if using comps, if this option is checked dnfdragora starts showing all "
+#~ "packages.</li></ul>"
+#~ msgstr ""
+#~ "<li><b>Не показывать панель групп:</b> фильтрация по группам может "
+#~ "значительно нагрузить процессор при использовании comps. Если этот пункт "
+#~ "отмечен, dnfdragora будет показывать все пакеты.</li></ul>"
