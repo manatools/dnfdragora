@@ -1074,7 +1074,7 @@ msgstr "Geen groepsweergave tonen"
 
 #: dnfdragora/dialogs.py:1986
 msgid "Save main window size on exit"
-msgstr ""
+msgstr "Grootte van hoofdvenster bij afsluiten opslaan"
 
 #: dnfdragora/dialogs.py:2016
 msgid "Logging options (active at next startup)"
@@ -2338,6 +2338,9 @@ msgid ""
 "using comps, if this option is checked dnfdragora starts showing all "
 "packages.</li>"
 msgstr ""
+"<li><b>Groepenweergave niet tonen</b>: filteren op groepen kan bij gebruik "
+"van 'comps'-bestanden veel processorkracht vergen; als deze optie is "
+"ingeschakeld, toont dnfdragora alle pakketten.</li>"
 
 #: dnfdragora/helpinfo.py:160
 msgid ""
@@ -2345,6 +2348,10 @@ msgid ""
 "is saved when dnfdragora exits and safely restored at the next launch. The "
 "option is enabled by default.</li></ul>"
 msgstr ""
+"<li><b>Grootte van hoofdvenster bij afsluiten opslaan</b>: indien "
+"aangevinkt, wordt de grootte van het hoofdvenster bij het afsluiten van "
+"dnfdragora opgeslagen en bij de volgende start op veilige wijze hersteld. "
+"Deze optie is standaard ingeschakeld.</li></ul>"
 
 #: dnfdragora/helpinfo.py:161
 msgid "<b>NOTE</b> that the above options require dnfdragora to be restarted."
@@ -3537,7 +3544,7 @@ msgstr "Gebruikersinstellingen"
 
 #: dnfdragora/ui.py:887
 msgid "E&xtra"
-msgstr ""
+msgstr "E&xtra"
 
 #: dnfdragora/ui.py:902
 msgid "&Help"
@@ -3601,22 +3608,22 @@ msgstr "&Distro Sync"
 
 #: dnfdragora/ui.py:2050 dnfdragora/ui.py:2073 dnfdragora/ui.py:2093
 msgid "Plugin Error"
-msgstr ""
+msgstr "Plugin-fout"
 
 #: dnfdragora/ui.py:2051
 #, python-brace-format
 msgid "Failed to load plugin {0}"
-msgstr ""
+msgstr "Niet gelukt om plugin {0} te laden"
 
 #: dnfdragora/ui.py:2074
 #, python-brace-format
 msgid "Plugin {0} dialog missing run() method"
-msgstr ""
+msgstr "Dialoogvenster van plug-in {0} mist de methode run()"
 
 #: dnfdragora/ui.py:2094
 #, python-brace-format
 msgid "Error running plugin {0}: {1}"
-msgstr ""
+msgstr "Fout tijdens het draaien van plugin {0}: {1}"
 
 #: dnfdragora/ui.py:2221
 #, python-format
@@ -3675,12 +3682,12 @@ msgstr "Systemopwaardering is mislukt: %s"
 
 #: dnfdragora/ui.py:2684
 msgid "Unknown transaction error"
-msgstr ""
+msgstr "Onbekende transactie-fout"
 
 #: dnfdragora/ui.py:2695
 #, python-format
 msgid "Transaction aborted: %(err)s"
-msgstr ""
+msgstr "Transactie afgebroken: %(err)s"
 
 #: dnfdragora/ui.py:2700 dnfdragora/ui.py:3550
 #, python-format
@@ -3847,7 +3854,7 @@ msgstr "dnfdragora-bijwerker mislukt"
 #: dnfdragora/updater.py:584
 #, python-format
 msgid "%d updates available"
-msgstr ""
+msgstr "%d herzieningen beschikbaar"
 
 #: dnfdragora/updater.py:597
 #, python-format
@@ -3860,12 +3867,12 @@ msgstr "Geen herzieningen beschikbaar"
 
 #: dnfdragora/updater.py:752
 msgid "Extra plugins"
-msgstr ""
+msgstr "Extra plugins"
 
 #: dnfdragora/updater.py:836
 #, python-format
 msgid "Error running plugin: %s"
-msgstr ""
+msgstr "Fout tijdens het draaien van plugin: %s"
 
 #: dnfdragora/updater.py:1049
 msgid "Error launching dnfdragora dialog"
@@ -3919,16 +3926,3 @@ msgstr ""
 #: share/metainfo/org.mageia.dnfdragora.metainfo.xml:26
 msgid "Main window"
 msgstr "Hoofdvenster"
-
-#, python-format
-#~ msgid "%d updates available."
-#~ msgstr "%d herzieningen beschikbaar."
-
-#~ msgid ""
-#~ "<li><b>Do not show groups view</b>: filtering by groups could require CPU "
-#~ "if using comps, if this option is checked dnfdragora starts showing all "
-#~ "packages.</li></ul>"
-#~ msgstr ""
-#~ "<li><b>Toon de groepsweergave niet</b>: filteren op groepen per groep kan "
-#~ "veel van de CPU vragen. Wanneer deze optie is ingeschakeld zal dnfdragora "
-#~ "na het starten alle pakketten tonen.</li></ul>"
