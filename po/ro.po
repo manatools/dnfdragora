@@ -1069,7 +1069,7 @@ msgstr "Nu afișați vizualizarea grupurilor"
 
 #: dnfdragora/dialogs.py:1986
 msgid "Save main window size on exit"
-msgstr ""
+msgstr "Salvează dimensiunea ferestrei principale la ieșire"
 
 #: dnfdragora/dialogs.py:2016
 msgid "Logging options (active at next startup)"
@@ -2333,6 +2333,9 @@ msgid ""
 "using comps, if this option is checked dnfdragora starts showing all "
 "packages.</li>"
 msgstr ""
+"<li><b>Nu afișa vizualizarea pe grupuri</b>: filtrarea după grupuri poate "
+"solicita procesorul dacă se utilizează grupuri de componente (comps); dacă "
+"această opțiune este bifată, dnfdragora va afișa toate pachetele.</li>"
 
 #: dnfdragora/helpinfo.py:160
 msgid ""
@@ -2340,6 +2343,10 @@ msgid ""
 "is saved when dnfdragora exits and safely restored at the next launch. The "
 "option is enabled by default.</li></ul>"
 msgstr ""
+"<li><b>Salvează dimensiunea ferestrei principale la ieșire</b>: dacă este "
+"bifată, dimensiunea ferestrei principale este salvată la închiderea "
+"dnfdragora și restaurată în siguranță la următoarea lansare. Opțiunea este "
+"activată implicit.</li></ul>"
 
 #: dnfdragora/helpinfo.py:161
 msgid "<b>NOTE</b> that the above options require dnfdragora to be restarted."
@@ -3921,12 +3928,3 @@ msgstr ""
 #: share/metainfo/org.mageia.dnfdragora.metainfo.xml:26
 msgid "Main window"
 msgstr "Fereastra principală"
-
-#~ msgid ""
-#~ "<li><b>Do not show groups view</b>: filtering by groups could require CPU "
-#~ "if using comps, if this option is checked dnfdragora starts showing all "
-#~ "packages.</li></ul>"
-#~ msgstr ""
-#~ "<li><b>Nu afișa vizualizarea grupurilor</b>: filtrarea după grupuri ar "
-#~ "putea solicita CPU-ul dacă se utilizează compoziții; dacă această opțiune "
-#~ "este bifată, dnfdragora începe să afișeze toate pachetele.</li></ul>"
