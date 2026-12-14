@@ -1071,7 +1071,7 @@ msgstr "No mostris la vista de grups"
 
 #: dnfdragora/dialogs.py:1986
 msgid "Save main window size on exit"
-msgstr ""
+msgstr "Desa la mida de la finestra principal en sortir"
 
 #: dnfdragora/dialogs.py:2016
 msgid "Logging options (active at next startup)"
@@ -1488,7 +1488,7 @@ msgstr "KDE i Qt"
 
 #: dnfdragora/groupicons.py:121
 msgid "Kernel"
-msgstr "Kernel"
+msgstr "Nucli"
 
 #: dnfdragora/groupicons.py:125
 msgid "OCaml"
@@ -1803,7 +1803,7 @@ msgstr "Internacionalització"
 
 #: dnfdragora/groupicons.py:473
 msgid "Kernel and hardware"
-msgstr "Kernel i maquinari"
+msgstr "Nucli i maquinari"
 
 #: dnfdragora/groupicons.py:477
 msgid "Libraries"
@@ -2332,6 +2332,10 @@ msgid ""
 "using comps, if this option is checked dnfdragora starts showing all "
 "packages.</li>"
 msgstr ""
+"<li><b>No mostris la vista de grups </b>: el filtratge per grups podria "
+"requerir capacitat de processament de CPU si s'usen grups de paquets; si "
+"aquesta opció està marcada, el dnfdragora comença mostrant tots els paquets."
+"</li>"
 
 #: dnfdragora/helpinfo.py:160
 msgid ""
@@ -2339,6 +2343,10 @@ msgid ""
 "is saved when dnfdragora exits and safely restored at the next launch. The "
 "option is enabled by default.</li></ul>"
 msgstr ""
+"<li><b>Desa la mida de la finestra principal en sortir</b>: si està marcada, "
+"la mida de la finestra principal es desa quan el dnfdragora es tanca i es "
+"restaura de manera segura en la següent execució. L'opció està activada per "
+"defecte.</li></ul>"
 
 #: dnfdragora/helpinfo.py:161
 msgid "<b>NOTE</b> that the above options require dnfdragora to be restarted."
@@ -2688,7 +2696,7 @@ msgstr "<li><b>Instal·lat</b>: paquets que s'han instal·lat recentment.</li>"
 
 #: dnfdragora/helpinfo.py:289
 msgid "<li><b>Removed</b>: packages that were removed from the system.</li>"
-msgstr "<li><b>Suprimit</b>: paquets que s'han eliminat del sistema.</li>"
+msgstr "<li><b>Suprimit</b>: paquets que s'han suprimit del sistema.</li>"
 
 #: dnfdragora/helpinfo.py:290
 msgid ""
@@ -3531,7 +3539,7 @@ msgstr "Preferències de l'usuari"
 
 #: dnfdragora/ui.py:887
 msgid "E&xtra"
-msgstr ""
+msgstr "A&ddicional"
 
 #: dnfdragora/ui.py:902
 msgid "&Help"
@@ -3595,22 +3603,22 @@ msgstr "Sincronització de la &distribució"
 
 #: dnfdragora/ui.py:2050 dnfdragora/ui.py:2073 dnfdragora/ui.py:2093
 msgid "Plugin Error"
-msgstr ""
+msgstr "Error del connector"
 
 #: dnfdragora/ui.py:2051
 #, python-brace-format
 msgid "Failed to load plugin {0}"
-msgstr ""
+msgstr "Ha fallat carregar el connector {0}"
 
 #: dnfdragora/ui.py:2074
 #, python-brace-format
 msgid "Plugin {0} dialog missing run() method"
-msgstr ""
+msgstr "El diàleg del connector {0} no té el mètode run()"
 
 #: dnfdragora/ui.py:2094
 #, python-brace-format
 msgid "Error running plugin {0}: {1}"
-msgstr ""
+msgstr "Error en executar el connector {0}: {1}"
 
 #: dnfdragora/ui.py:2221
 #, python-format
@@ -3669,12 +3677,12 @@ msgstr "L'actualització del sistema ha fallat: %s"
 
 #: dnfdragora/ui.py:2684
 msgid "Unknown transaction error"
-msgstr ""
+msgstr "Error de transacció desconegut"
 
 #: dnfdragora/ui.py:2695
 #, python-format
 msgid "Transaction aborted: %(err)s"
-msgstr ""
+msgstr "Transacció avortada: %(err)s"
 
 #: dnfdragora/ui.py:2700 dnfdragora/ui.py:3550
 #, python-format
@@ -3841,7 +3849,7 @@ msgstr "Error de l'actualitzador dnfdragora"
 #: dnfdragora/updater.py:584
 #, python-format
 msgid "%d updates available"
-msgstr ""
+msgstr "%d actualitzacions disponibles"
 
 #: dnfdragora/updater.py:597
 #, python-format
@@ -3854,12 +3862,12 @@ msgstr "No hi ha particions disponibles."
 
 #: dnfdragora/updater.py:752
 msgid "Extra plugins"
-msgstr ""
+msgstr "Connectors addicionals"
 
 #: dnfdragora/updater.py:836
 #, python-format
 msgid "Error running plugin: %s"
-msgstr ""
+msgstr "Error en executar el connector: %s"
 
 #: dnfdragora/updater.py:1049
 msgid "Error launching dnfdragora dialog"
@@ -3914,16 +3922,3 @@ msgstr ""
 #: share/metainfo/org.mageia.dnfdragora.metainfo.xml:26
 msgid "Main window"
 msgstr "Finestra principal"
-
-#, python-format
-#~ msgid "%d updates available."
-#~ msgstr "%d actualitzacions disponibles."
-
-#~ msgid ""
-#~ "<li><b>Do not show groups view</b>: filtering by groups could require CPU "
-#~ "if using comps, if this option is checked dnfdragora starts showing all "
-#~ "packages.</li></ul>"
-#~ msgstr ""
-#~ "<li><b>No mostris la vista de grups</b>: el filtratge per grups podria "
-#~ "requerir CPU si s’usen comps; si aquesta opció està marcada, dnfdragora "
-#~ "s'inicia mostrant tots els paquets.</li></ul>"
