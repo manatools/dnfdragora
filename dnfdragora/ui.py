@@ -820,9 +820,9 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
         self.reset_search_button.setHelpText(_("Clear current search"))
 
         self.info = self.factory.createRichText(hbox_bottom,"")
-        # Give the description area a larger share of the bottom pane so
-        # multi-line package descriptions are readable without scrolling.
-        self.info.setWeight(MUI.YUIDimension.YD_VERT, 100)
+        # Weights are relative to the sibling pane: 30 here against the 70 of
+        # hbox_middle gives the package browsing area 70 % of the height.
+        self.info.setWeight(MUI.YUIDimension.YD_VERT, 30)
         self.info.setStretchable(MUI.YUIDimension.YD_VERT, True)
         self.info.setStretchable(MUI.YUIDimension.YD_HORIZ, True)
         
