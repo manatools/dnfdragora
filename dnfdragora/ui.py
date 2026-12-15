@@ -687,7 +687,6 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
         # Info / description area: 30 % — more than the old 33/67 split
         # expressed differently to give text room to display 3-4 lines.
         hbox_middle.setWeight(MUI.YUIDimension.YD_VERT, 70)
-        hbox_bottom.setWeight(MUI.YUIDimension.YD_VERT, 30)
         if hasattr(hbox_middle, 'setStretchable'):
           hbox_middle.setStretchable(MUI.YUIDimension.YD_VERT, True)
         if hasattr(hbox_bottom, 'setStretchable'):
