@@ -42,6 +42,8 @@ updater_function=get_update_count
 ## Creating a Dialog Class
 
 The dialog class must have a `run()` method that displays the UI and returns when the user closes the dialog.
+In dnfdragora-updater, selecting the same plugin from **Extra plugins** while its `run()` method is active restores and activates the existing window. The updater launches a new dialog instance after the active dialog has closed.
+Dialogs based on `manatools.ui.basedialog.BaseDialog` use its public `activate()` method for this behavior. Plugins that manage an AUI dialog directly can expose the same behavior by calling that dialog's public `activate()` API.
 
 ### Example: Simple Dialog
 
@@ -168,6 +170,12 @@ dnfdragora
 ```
 
 The "Extra" menu should now appear with your test plugin.
+
+### 4. Verify single-instance activation in dnfdragora-updater
+1. Start `dnfdragora-updater` and select the plugin from **Extra plugins**.
+2. While its dialog is open, select the same plugin again.
+3. Confirm that the existing window is restored and focused, without opening another instance.
+4. Close the dialog, then select the plugin again and confirm that a new instance opens.
 
 ## Security Considerations
 

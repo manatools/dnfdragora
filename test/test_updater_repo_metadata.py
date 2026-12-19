@@ -811,3 +811,102 @@ def test_menu_actions_delegate_to_expected_dialog_modes():
     upd._Updater__run_update()
 
     assert dialog_args == [{}, {'update_only': True}]
+
+
+def test_running_plugin_dialog_is_activated_instead_of_recreated():
+    plugin = types.SimpleNamespace(
+        name='Example Plugin',
+        module_name='example_plugin.dialog',
+        dialog_class_name='ExampleDialog',
+    )
+    activation_calls = []
+    launched_dialogs = []
+
+    class ExampleDialog:
+        def __init__(self):
+            launched_dialogs.append(self)
+
+        def activate(self):
+            activation_calls.append('activate')
+
+        def run(self):
+            upd._Updater__run_plugin_dialog(plugin)
+
+    upd = object.__new__(Updater)
+    upd._Updater__plugin_dialogs = {}
+    upd._Updater__plugin_loader = types.SimpleNamespace(
+        get_plugin_dialog_class=lambda _plugin: ExampleDialog
+    )
+    upd._Updater__get_updates = lambda: None
+
+    original_single_shot = updater_module.QTimer.singleShot
+    updater_module.QTimer.singleShot = staticmethod(
+        lambda _msec, callback: None
+    )
+    try:
+        upd._Updater__run_plugin_dialog(plugin)
+    finally:
+        updater_module.QTimer.singleShot = original_single_shot
+
+    assert len(launched_dialogs) == 1
+    assert activation_calls == ['activate']
+    assert upd._Updater__plugin_dialogs == {}
+
+
+def test_running_plugin_with_raw_aui_dialog_uses_public_activation_api():
+    plugin = types.SimpleNamespace(
+        name='Example Plugin',
+        module_name='example_plugin.dialog',
+        dialog_class_name='ExampleDialog',
+    )
+    activation_calls = []
+    existing_dialog = types.SimpleNamespace(
+        dialog=types.SimpleNamespace(
+            activate=lambda: activation_calls.append('activate')
+        )
+    )
+
+    upd = object.__new__(Updater)
+    upd._Updater__plugin_dialogs = {
+        (plugin.module_name, plugin.dialog_class_name): existing_dialog
+    }
+
+    upd._Updater__run_plugin_dialog(plugin)
+
+    assert activation_calls == ['activate']
+
+
+def test_plugin_dialog_can_be_launched_again_after_it_closes():
+    plugin = types.SimpleNamespace(
+        name='Example Plugin',
+        module_name='example_plugin.dialog',
+        dialog_class_name='ExampleDialog',
+    )
+    launched_dialogs = []
+
+    class ExampleDialog:
+        def __init__(self):
+            launched_dialogs.append(self)
+
+        def run(self):
+            return None
+
+    upd = object.__new__(Updater)
+    upd._Updater__plugin_dialogs = {}
+    upd._Updater__plugin_loader = types.SimpleNamespace(
+        get_plugin_dialog_class=lambda _plugin: ExampleDialog
+    )
+    upd._Updater__get_updates = lambda: None
+
+    original_single_shot = updater_module.QTimer.singleShot
+    updater_module.QTimer.singleShot = staticmethod(
+        lambda _msec, callback: None
+    )
+    try:
+        upd._Updater__run_plugin_dialog(plugin)
+        upd._Updater__run_plugin_dialog(plugin)
+    finally:
+        updater_module.QTimer.singleShot = original_single_shot
+
+    assert len(launched_dialogs) == 2
+    assert upd._Updater__plugin_dialogs == {}

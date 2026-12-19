@@ -158,6 +158,7 @@ class Updater:
         # Plugin menu (Extra) - populated dynamically before Exit.
         self._plugin_menu = None
         self._plugin_menu_actions = {}
+        self.__plugin_dialogs = {}
         self._plugin_menu_top_separator = None
         self._plugin_menu_bottom_separator = None
         self._tray_exit_action = self._tray_menu.addAction(_('Exit'), self.__shutdown)
@@ -815,6 +816,13 @@ class Updater:
     def __run_plugin_dialog(self, plugin):
         """Launch a plugin dialog from the updater tray menu."""
         try:
+            plugin_key = (plugin.module_name, plugin.dialog_class_name)
+            active_dialog = self.__plugin_dialogs.get(plugin_key)
+            if active_dialog is not None:
+                logger.info("Activating existing plugin dialog: %s", plugin.name)
+                self.__activate_plugin_dialog(plugin, active_dialog)
+                return
+
             logger.info(f"Running plugin dialog: {plugin.name}")
             # Import the dialog class and instantiate it
             dialog_class = self.__plugin_loader.get_plugin_dialog_class(plugin)
@@ -824,7 +832,12 @@ class Updater:
             
             # Instantiate and run the dialog
             dialog = dialog_class()
-            dialog.run()
+            self.__plugin_dialogs[plugin_key] = dialog
+            try:
+                dialog.run()
+            finally:
+                if self.__plugin_dialogs.get(plugin_key) is dialog:
+                    del self.__plugin_dialogs[plugin_key]
             
             # Refresh updates after plugin runs (might have made changes)
             QTimer.singleShot(1000, lambda: self.__get_updates())
@@ -837,6 +850,21 @@ class Updater:
                     QSystemTrayIcon.MessageIcon.Warning,
                     7000,
                 )
+
+    def __activate_plugin_dialog(self, plugin, dialog):
+        """Activate a running plugin through its public dialog API."""
+        activate = getattr(dialog, "activate", None)
+        if not callable(activate):
+            plugin_dialog = getattr(dialog, "dialog", None)
+            activate = getattr(plugin_dialog, "activate", None)
+        if not callable(activate):
+            raise RuntimeError(
+                f"Plugin {plugin.name} does not expose a dialog activation API"
+            )
+        if activate() is False:
+            raise RuntimeError(
+                f"Could not activate the open dialog for plugin {plugin.name}"
+            )
 
     # ── Lifecycle ─────────────────────────────────────────────────────────────
 
