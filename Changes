@@ -4,6 +4,7 @@
 - The info pane had a vertical weight of 100 against the 70 of the package area, so the 
   list got about 41% of the height instead of the 70% described in the code comment. 
   The weight is now 30.
+- Allow to launch a plugin external dialog one at the time (needs python-manatools >= 0.99.6)
 
 2026-12-05 v. 2.99.7
 --------------------
