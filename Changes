@@ -1,6 +1,9 @@
 202X-YY-ZZ v. 2.99.8
 --------------------
 - Added an option to save and safely restore the main window size at the next launch.
+- The info pane had a vertical weight of 100 against the 70 of the package area, so the 
+  list got about 41% of the height instead of the 70% described in the code comment. 
+  The weight is now 30.
 
 2026-12-05 v. 2.99.7
 --------------------
