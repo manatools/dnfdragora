@@ -1090,6 +1090,15 @@ class Updater:
         try:
             # handleevent() runs a nested Qt event loop (QApplication.processEvents
             # in a loop) and returns when the dialog is closed.
+            dialog = self.__main_gui.dialog
+
+            def activate_dialog():
+                if not dialog.activate():
+                    logger.warning("Could not activate dnfdragora dialog")
+
+            # The AUI dialog is opened lazily by the first waitForEvent() call.
+            # Queue activation so it runs after that call shows the window.
+            QTimer.singleShot(0, activate_dialog)
             self.__main_gui.handleevent()
 
             # Safety net: poll until loop_has_finished is set.

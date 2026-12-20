@@ -598,6 +598,57 @@ def test_run_dialog_is_noop_when_dnf_provider_disabled():
     assert upd._Updater__main_gui is None
 
 
+def test_run_dialog_activates_opened_main_dialog(monkeypatch):
+    callbacks = []
+    events = []
+
+    class FakeDialog:
+        is_open = False
+
+        def activate(self):
+            events.append(('activate', self.is_open))
+            return self.is_open
+
+    dialog = FakeDialog()
+
+    class FakeMainGui:
+        def __init__(self, _args):
+            self.dialog = dialog
+
+        def handleevent(self):
+            events.append('handleevent')
+            dialog.is_open = True
+            callbacks.pop()()
+
+    monkeypatch.setattr(updater_module.ui, 'mainGui', FakeMainGui)
+    monkeypatch.setattr(
+        updater_module.QTimer,
+        'singleShot',
+        staticmethod(lambda _msec, callback: callbacks.append(callback)),
+    )
+    yui_module = types.ModuleType('manatools.aui.yui')
+    yui_module.YUI = types.SimpleNamespace(_instance=None, _backend=None)
+    monkeypatch.setitem(sys.modules, 'manatools.aui.yui', yui_module)
+
+    upd = object.__new__(Updater)
+    upd._Updater__dnf_provider_enabled = True
+    upd._Updater__dialog_open = False
+    upd._Updater__main_gui = None
+    upd._Updater__scheduler = types.SimpleNamespace(queue=[])
+    upd._Updater__backend = None
+    upd._Updater__hide_menu = False
+    upd._gui_queue = Queue()
+    upd._tray = types.SimpleNamespace(isVisible=lambda: True)
+    upd._Updater__processEvents = lambda _seconds: None
+    upd._Updater__reopen_backend = lambda: None
+    upd._Updater__set_tray_visible = lambda *_args: None
+    upd._Updater__reschedule_update_in = lambda **_kwargs: True
+
+    upd._Updater__run_dialog({'update_only': True})
+
+    assert events == ['handleevent', ('activate', True)]
+
+
 def test_refresh_dnf_action_uses_parenthesized_count_and_icon():
     upd = object.__new__(Updater)
     upd._Updater__dnf_provider_enabled = True
