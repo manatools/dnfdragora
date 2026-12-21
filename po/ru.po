@@ -1069,7 +1069,7 @@ msgstr "Не показывать панель групп"
 
 #: dnfdragora/dialogs.py:1986
 msgid "Save main window size on exit"
-msgstr ""
+msgstr "Сохранять размер главного окна при выходе"
 
 #: dnfdragora/dialogs.py:2016
 msgid "Logging options (active at next startup)"
@@ -2331,6 +2331,9 @@ msgid ""
 "using comps, if this option is checked dnfdragora starts showing all "
 "packages.</li>"
 msgstr ""
+"<li><b>Не показывать панель групп</b>: при использовании comps фильтрация по "
+"группам может нагружать процессор; если этот параметр включён, dnfdragora "
+"при запуске показывает все пакеты.</li>"
 
 #: dnfdragora/helpinfo.py:160
 msgid ""
@@ -2338,6 +2341,10 @@ msgid ""
 "is saved when dnfdragora exits and safely restored at the next launch. The "
 "option is enabled by default.</li></ul>"
 msgstr ""
+"<li><b>Сохранять размер главного окна при выходе</b>: если включено, размер "
+"главного окна сохраняется при выходе из dnfdragora и корректно "
+"восстанавливается при следующем запуске. Параметр включён по умолчанию.</"
+"li></ul>"
 
 #: dnfdragora/helpinfo.py:161
 msgid "<b>NOTE</b> that the above options require dnfdragora to be restarted."
@@ -3520,7 +3527,7 @@ msgstr "Пользовательские настройки"
 
 #: dnfdragora/ui.py:887
 msgid "E&xtra"
-msgstr ""
+msgstr "&Дополнительно"
 
 #: dnfdragora/ui.py:902
 msgid "&Help"
@@ -3584,22 +3591,22 @@ msgstr "Син&хронизировать дистрибутив"
 
 #: dnfdragora/ui.py:2050 dnfdragora/ui.py:2073 dnfdragora/ui.py:2093
 msgid "Plugin Error"
-msgstr ""
+msgstr "Ошибка модуля"
 
 #: dnfdragora/ui.py:2051
 #, python-brace-format
 msgid "Failed to load plugin {0}"
-msgstr ""
+msgstr "Не удалось загрузить модуль {0}"
 
 #: dnfdragora/ui.py:2074
 #, python-brace-format
 msgid "Plugin {0} dialog missing run() method"
-msgstr ""
+msgstr "В диалоге модуля {0} отсутствует метод run()"
 
 #: dnfdragora/ui.py:2094
 #, python-brace-format
 msgid "Error running plugin {0}: {1}"
-msgstr ""
+msgstr "Ошибка запуска модуля {0}: {1}"
 
 #: dnfdragora/ui.py:2221
 #, python-format
@@ -3658,12 +3665,12 @@ msgstr "Ошибка обновления системы: %s"
 
 #: dnfdragora/ui.py:2684
 msgid "Unknown transaction error"
-msgstr ""
+msgstr "Неизвестная ошибка транзакции"
 
 #: dnfdragora/ui.py:2695
 #, python-format
 msgid "Transaction aborted: %(err)s"
-msgstr ""
+msgstr "Транзакция прервана: %(err)s"
 
 #: dnfdragora/ui.py:2700 dnfdragora/ui.py:3550
 #, python-format
@@ -3827,7 +3834,7 @@ msgstr "Сбой dnfdragora-updater"
 #: dnfdragora/updater.py:584
 #, python-format
 msgid "%d updates available"
-msgstr ""
+msgstr "Доступно обновлений: %d"
 
 #: dnfdragora/updater.py:597
 #, python-format
@@ -3840,12 +3847,12 @@ msgstr "Обновлений нет"
 
 #: dnfdragora/updater.py:752
 msgid "Extra plugins"
-msgstr ""
+msgstr "Дополнительные модули"
 
 #: dnfdragora/updater.py:836
 #, python-format
 msgid "Error running plugin: %s"
-msgstr ""
+msgstr "Ошибка запуска модуля: %s"
 
 #: dnfdragora/updater.py:1049
 msgid "Error launching dnfdragora dialog"
@@ -3900,16 +3907,3 @@ msgstr ""
 #: share/metainfo/org.mageia.dnfdragora.metainfo.xml:26
 msgid "Main window"
 msgstr "Главное окно"
-
-#, python-format
-#~ msgid "%d updates available."
-#~ msgstr "Доступные обновления (%d)."
-
-#~ msgid ""
-#~ "<li><b>Do not show groups view</b>: filtering by groups could require CPU "
-#~ "if using comps, if this option is checked dnfdragora starts showing all "
-#~ "packages.</li></ul>"
-#~ msgstr ""
-#~ "<li><b>Не показывать панель групп:</b> фильтрация по группам может "
-#~ "значительно нагрузить процессор при использовании comps. Если этот пункт "
-#~ "отмечен, dnfdragora будет показывать все пакеты.</li></ul>"
