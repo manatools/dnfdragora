@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dnfdragora 0.xx\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 18:55+0100\n"
+"POT-Creation-Date: 2026-12-22 17:40+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Rémi Verschelde <akien@mageia.org>, 2017\n"
 "Language-Team: Azerbaijani (https://www.transifex.com/MageiaLinux/teams/9361/"
@@ -156,7 +156,7 @@ msgid "Content"
 msgstr ""
 
 #: dnfdragora/compsicons.py:39 dnfdragora/dialogs.py:2302
-#: dnfdragora/groupicons.py:17 dnfdragora/ui.py:738 dnfdragora/ui.py:753
+#: dnfdragora/groupicons.py:17 dnfdragora/ui.py:721 dnfdragora/ui.py:736
 msgid "All"
 msgstr "Hamısı"
 
@@ -376,7 +376,7 @@ msgid "  Contains package:"
 msgstr ""
 
 #: dnfdragora/dialogs.py:135 dnfdragora/dialogs.py:590
-#: dnfdragora/dialogs.py:1309 dnfdragora/dialogs.py:1365 dnfdragora/ui.py:719
+#: dnfdragora/dialogs.py:1309 dnfdragora/dialogs.py:1365 dnfdragora/ui.py:702
 msgid "Name"
 msgstr "Ad"
 
@@ -384,7 +384,7 @@ msgstr "Ad"
 msgid "EVR"
 msgstr ""
 
-#: dnfdragora/dialogs.py:137 dnfdragora/ui.py:719
+#: dnfdragora/dialogs.py:137 dnfdragora/ui.py:702
 msgid "Arch"
 msgstr ""
 
@@ -396,7 +396,7 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: dnfdragora/dialogs.py:140 dnfdragora/ui.py:719
+#: dnfdragora/dialogs.py:140 dnfdragora/ui.py:702
 msgid "Summary"
 msgstr "İcmal"
 
@@ -420,7 +420,7 @@ msgstr ""
 msgid "Error: %s"
 msgstr ""
 
-#: dnfdragora/dialogs.py:252 dnfdragora/ui.py:946
+#: dnfdragora/dialogs.py:252 dnfdragora/ui.py:929
 msgid "installed"
 msgstr ""
 
@@ -461,7 +461,7 @@ msgstr ""
 msgid "reinstall"
 msgstr ""
 
-#: dnfdragora/dialogs.py:376 dnfdragora/dialogs.py:388 dnfdragora/ui.py:871
+#: dnfdragora/dialogs.py:376 dnfdragora/dialogs.py:388 dnfdragora/ui.py:854
 msgid "Advisory information"
 msgstr ""
 
@@ -514,11 +514,11 @@ msgid "Advisory ID"
 msgstr ""
 
 #: dnfdragora/dialogs.py:478 dnfdragora/dialogs.py:592
-#: dnfdragora/dialogs.py:1310 dnfdragora/ui.py:1514
+#: dnfdragora/dialogs.py:1310 dnfdragora/ui.py:1497
 msgid "Type"
 msgstr ""
 
-#: dnfdragora/dialogs.py:479 dnfdragora/dialogs.py:593 dnfdragora/ui.py:1514
+#: dnfdragora/dialogs.py:479 dnfdragora/dialogs.py:593 dnfdragora/ui.py:1497
 msgid "Severity"
 msgstr ""
 
@@ -543,7 +543,7 @@ msgstr ""
 msgid "No advisory selected"
 msgstr ""
 
-#: dnfdragora/dialogs.py:594 dnfdragora/ui.py:727
+#: dnfdragora/dialogs.py:594 dnfdragora/ui.py:710
 msgid "Status"
 msgstr "Vəziyyət"
 
@@ -593,7 +593,7 @@ msgstr ""
 #: dnfdragora/dialogs.py:869 dnfdragora/dialogs.py:882
 #: dnfdragora/dialogs.py:889 dnfdragora/dialogs.py:897
 #: dnfdragora/dialogs.py:911 dnfdragora/dialogs.py:918
-#: dnfdragora/dialogs.py:926 dnfdragora/ui.py:875
+#: dnfdragora/dialogs.py:926 dnfdragora/ui.py:858
 msgid "Offline transactions"
 msgstr ""
 
@@ -725,7 +725,7 @@ msgstr ""
 msgid "Failed to clean offline transaction data: %s"
 msgstr ""
 
-#: dnfdragora/dialogs.py:947 dnfdragora/ui.py:874 dnfdragora/ui.py:2414
+#: dnfdragora/dialogs.py:947 dnfdragora/ui.py:857 dnfdragora/ui.py:2397
 msgid "System upgrade"
 msgstr ""
 
@@ -911,7 +911,7 @@ msgstr ""
 msgid "Updated"
 msgstr ""
 
-#: dnfdragora/dialogs.py:1336 dnfdragora/ui.py:719
+#: dnfdragora/dialogs.py:1336 dnfdragora/ui.py:702
 msgid "Size"
 msgstr ""
 
@@ -951,7 +951,7 @@ msgstr ""
 msgid "Information"
 msgstr ""
 
-#: dnfdragora/dialogs.py:1383 dnfdragora/ui.py:831 dnfdragora/ui.py:1925
+#: dnfdragora/dialogs.py:1383 dnfdragora/ui.py:814 dnfdragora/ui.py:1908
 msgid "&Apply"
 msgstr ""
 
@@ -1065,7 +1065,7 @@ msgid "Find packages"
 msgstr ""
 
 #: dnfdragora/dialogs.py:2303 dnfdragora/progress_ui.py:118
-#: dnfdragora/ui.py:739
+#: dnfdragora/ui.py:722
 msgid "Installed"
 msgstr ""
 
@@ -1274,39 +1274,39 @@ msgid ""
 "When checked, the search is restricted to the selected CPU architectures."
 msgstr ""
 
-#: dnfdragora/dialogs.py:2495 dnfdragora/ui.py:816
+#: dnfdragora/dialogs.py:2495 dnfdragora/ui.py:799
 msgid "&Search"
 msgstr ""
 
-#: dnfdragora/dialogs.py:2496
+#: dnfdragora/dialogs.py:2498
 msgid "Run the search and show matching packages."
 msgstr ""
 
-#: dnfdragora/dialogs.py:2498
+#: dnfdragora/dialogs.py:2500
 msgid "&Clear"
 msgstr ""
 
-#: dnfdragora/dialogs.py:2499
+#: dnfdragora/dialogs.py:2501
 msgid "Clear the Find field and reset the dependency query frame."
 msgstr ""
 
-#: dnfdragora/dialogs.py:2501
+#: dnfdragora/dialogs.py:2503
 msgid "C&lose"
 msgstr ""
 
-#: dnfdragora/dialogs.py:2502
+#: dnfdragora/dialogs.py:2504
 msgid "Close this dialog without running a new search."
 msgstr ""
 
-#: dnfdragora/dialogs.py:2717 dnfdragora/ui.py:1742
+#: dnfdragora/dialogs.py:2719 dnfdragora/ui.py:1725
 msgid "Invalid regular expression"
 msgstr ""
 
-#: dnfdragora/dialogs.py:2765
+#: dnfdragora/dialogs.py:2767
 msgid "(embedded in repository metadata)"
 msgstr ""
 
-#: dnfdragora/dialogs.py:2774
+#: dnfdragora/dialogs.py:2776
 #, python-format
 msgid ""
 "Do you want to import this GPG key?<br><br>Key        : 0x%(id)s:"
@@ -1315,7 +1315,7 @@ msgid ""
 "%(file)s"
 msgstr ""
 
-#: dnfdragora/dialogs.py:2786
+#: dnfdragora/dialogs.py:2788
 msgid "GPG key missed"
 msgstr ""
 
@@ -3059,60 +3059,68 @@ msgstr ""
 msgid "Saving log failed: %(err)s"
 msgstr ""
 
-#: dnfdragora/ui.py:241
+#: dnfdragora/ui.py:59
+msgid "Runtime"
+msgstr ""
+
+#: dnfdragora/ui.py:62
+msgid "User interface backend:"
+msgstr ""
+
+#: dnfdragora/ui.py:255
 msgid "No transaction found"
 msgstr ""
 
-#: dnfdragora/ui.py:251
+#: dnfdragora/ui.py:265
 msgid "Update information"
 msgstr ""
 
-#: dnfdragora/ui.py:252
+#: dnfdragora/ui.py:266
 msgid "File list"
 msgstr ""
 
-#: dnfdragora/ui.py:253
+#: dnfdragora/ui.py:267
 msgid "Changelog"
 msgstr ""
 
-#: dnfdragora/ui.py:254
+#: dnfdragora/ui.py:268
 msgid "Requirements"
 msgstr ""
 
-#: dnfdragora/ui.py:335
+#: dnfdragora/ui.py:349
 msgid ""
 "dnfdragora is a DNF5 daemon frontend that works using GTK, ncurses and QT"
 msgstr ""
 
-#: dnfdragora/ui.py:337
+#: dnfdragora/ui.py:351
 msgid "Developers"
 msgstr ""
 
-#: dnfdragora/ui.py:343
+#: dnfdragora/ui.py:357
 msgid "Current developers and maintainers"
 msgstr ""
 
-#: dnfdragora/ui.py:349
+#: dnfdragora/ui.py:363
 msgid "Translations"
 msgstr ""
 
-#: dnfdragora/ui.py:353
+#: dnfdragora/ui.py:367
 msgid "Contributors"
 msgstr ""
 
-#: dnfdragora/ui.py:362
+#: dnfdragora/ui.py:376
 msgid "Project Links"
 msgstr ""
 
-#: dnfdragora/ui.py:367
+#: dnfdragora/ui.py:381
 msgid "Report Issues or Improvements"
 msgstr ""
 
-#: dnfdragora/ui.py:385
+#: dnfdragora/ui.py:399
 msgid "Logging directory not found"
 msgstr ""
 
-#: dnfdragora/ui.py:387
+#: dnfdragora/ui.py:401
 #, python-format
 msgid ""
 "The configured log directory <b>%s</b> does not exist.<br>Logging is "
@@ -3120,7 +3128,7 @@ msgid ""
 "&rarr; User preferences</i>."
 msgstr ""
 
-#: dnfdragora/ui.py:398
+#: dnfdragora/ui.py:412
 #, python-format
 msgid ""
 "Error connecting to dnfdaemon service.                              \n"
@@ -3130,385 +3138,385 @@ msgid ""
 "Error details: %s"
 msgstr ""
 
-#: dnfdragora/ui.py:632
+#: dnfdragora/ui.py:615
 msgid "Software Management - dnfdragora"
 msgstr ""
 
-#: dnfdragora/ui.py:719
+#: dnfdragora/ui.py:702
 msgid "Release"
 msgstr ""
 
-#: dnfdragora/ui.py:719
+#: dnfdragora/ui.py:702
 msgid "Version"
 msgstr ""
 
-#: dnfdragora/ui.py:734
+#: dnfdragora/ui.py:717
 msgid "Package list"
 msgstr ""
 
-#: dnfdragora/ui.py:740
+#: dnfdragora/ui.py:723
 msgid "Not installed"
 msgstr "Qurulmayıb"
 
-#: dnfdragora/ui.py:741
+#: dnfdragora/ui.py:724
 msgid "To update"
 msgstr ""
 
-#: dnfdragora/ui.py:742
+#: dnfdragora/ui.py:725
 msgid "Desktop Applications"
 msgstr ""
 
-#: dnfdragora/ui.py:748
+#: dnfdragora/ui.py:731
 #, python-format
 msgid "Show %s and noarch only"
 msgstr ""
 
-#: dnfdragora/ui.py:754
+#: dnfdragora/ui.py:737
 msgid "Groups"
 msgstr "Qruplar"
 
-#: dnfdragora/ui.py:759
+#: dnfdragora/ui.py:742
 msgid "Grouping packages"
 msgstr ""
 
-#: dnfdragora/ui.py:792
+#: dnfdragora/ui.py:775
 msgid "Filtering packages"
 msgstr ""
 
-#: dnfdragora/ui.py:817
+#: dnfdragora/ui.py:800
 msgid "Open search dialog"
 msgstr ""
 
-#: dnfdragora/ui.py:819
+#: dnfdragora/ui.py:802
 msgid "&Clear search"
 msgstr ""
 
-#: dnfdragora/ui.py:820
+#: dnfdragora/ui.py:803
 msgid "Clear current search"
 msgstr ""
 
-#: dnfdragora/ui.py:835
+#: dnfdragora/ui.py:818
 msgid "Sel&ect all"
 msgstr ""
 
-#: dnfdragora/ui.py:837
+#: dnfdragora/ui.py:820
 msgid "Select all the update packages"
 msgstr ""
 
-#: dnfdragora/ui.py:842 dnfdragora/ui.py:861
+#: dnfdragora/ui.py:825 dnfdragora/ui.py:844
 msgid "&Quit"
 msgstr ""
 
-#: dnfdragora/ui.py:844
+#: dnfdragora/ui.py:827
 msgid "Quit the application"
 msgstr ""
 
-#: dnfdragora/ui.py:854
+#: dnfdragora/ui.py:837
 msgid "&File"
 msgstr ""
 
-#: dnfdragora/ui.py:857
+#: dnfdragora/ui.py:840
 msgid "Reset the selection"
 msgstr ""
 
-#: dnfdragora/ui.py:858
+#: dnfdragora/ui.py:841
 msgid "Refresh Metadata"
 msgstr ""
 
-#: dnfdragora/ui.py:859
+#: dnfdragora/ui.py:842
 msgid "Repositories"
 msgstr ""
 
-#: dnfdragora/ui.py:865
+#: dnfdragora/ui.py:848
 msgid "&Actions"
 msgstr ""
 
-#: dnfdragora/ui.py:868
+#: dnfdragora/ui.py:851
 msgid "&Action on packages"
 msgstr ""
 
-#: dnfdragora/ui.py:869
+#: dnfdragora/ui.py:852
 msgid "&Update All"
 msgstr ""
 
-#: dnfdragora/ui.py:870
+#: dnfdragora/ui.py:853
 msgid "&History"
 msgstr ""
 
-#: dnfdragora/ui.py:878
+#: dnfdragora/ui.py:861
 msgid "&Options"
 msgstr ""
 
-#: dnfdragora/ui.py:881
+#: dnfdragora/ui.py:864
 msgid "User preferences"
 msgstr ""
 
-#: dnfdragora/ui.py:887
+#: dnfdragora/ui.py:870
 msgid "E&xtra"
 msgstr ""
 
-#: dnfdragora/ui.py:902
+#: dnfdragora/ui.py:885
 msgid "&Help"
 msgstr ""
 
-#: dnfdragora/ui.py:905
+#: dnfdragora/ui.py:888
 msgid "Manual"
 msgstr "Bələdçi"
 
-#: dnfdragora/ui.py:907
+#: dnfdragora/ui.py:890
 msgid "&About"
 msgstr ""
 
-#: dnfdragora/ui.py:940
+#: dnfdragora/ui.py:923
 msgid "update"
 msgstr ""
 
-#: dnfdragora/ui.py:943
+#: dnfdragora/ui.py:926
 msgid "locked"
 msgstr ""
 
-#: dnfdragora/ui.py:1218
+#: dnfdragora/ui.py:1201
 #, python-format
 msgid "[ Refreshing search: %s ]"
 msgstr ""
 
-#: dnfdragora/ui.py:1220
+#: dnfdragora/ui.py:1203
 #, python-format
 msgid "[ Refreshing dependency search: %s ]"
 msgstr ""
 
-#: dnfdragora/ui.py:1223
+#: dnfdragora/ui.py:1206
 #, python-format
 msgid "[ Search: %s ]"
 msgstr ""
 
-#: dnfdragora/ui.py:1225
+#: dnfdragora/ui.py:1208
 #, python-format
 msgid "[ Dependency search: %s ]"
 msgstr ""
 
-#: dnfdragora/ui.py:1497
+#: dnfdragora/ui.py:1480
 msgid "Missing information"
 msgstr ""
 
-#: dnfdragora/ui.py:1523
+#: dnfdragora/ui.py:1506
 msgid "Repository"
 msgstr ""
 
-#: dnfdragora/ui.py:1938
+#: dnfdragora/ui.py:1921
 msgid "&Downgrade"
 msgstr ""
 
-#: dnfdragora/ui.py:1941
+#: dnfdragora/ui.py:1924
 msgid "&Reinstall"
 msgstr ""
 
-#: dnfdragora/ui.py:1944
+#: dnfdragora/ui.py:1927
 msgid "&Distro Sync"
 msgstr ""
 
-#: dnfdragora/ui.py:2050 dnfdragora/ui.py:2073 dnfdragora/ui.py:2093
+#: dnfdragora/ui.py:2033 dnfdragora/ui.py:2056 dnfdragora/ui.py:2076
 msgid "Plugin Error"
 msgstr ""
 
-#: dnfdragora/ui.py:2051
+#: dnfdragora/ui.py:2034
 #, python-brace-format
 msgid "Failed to load plugin {0}"
 msgstr ""
 
-#: dnfdragora/ui.py:2074
+#: dnfdragora/ui.py:2057
 #, python-brace-format
 msgid "Plugin {0} dialog missing run() method"
 msgstr ""
 
-#: dnfdragora/ui.py:2094
+#: dnfdragora/ui.py:2077
 #, python-brace-format
 msgid "Error running plugin {0}: {1}"
 msgstr ""
 
-#: dnfdragora/ui.py:2221
+#: dnfdragora/ui.py:2204
 #, python-format
 msgid "Package %s cannot be removed"
 msgstr ""
 
-#: dnfdragora/ui.py:2221
+#: dnfdragora/ui.py:2204
 msgid "Protected package selected"
 msgstr ""
 
-#: dnfdragora/ui.py:2416
+#: dnfdragora/ui.py:2399
 msgid ""
 "System upgrade requires systemd because execution is scheduled offline for "
 "reboot."
 msgstr ""
 
-#: dnfdragora/ui.py:2436
+#: dnfdragora/ui.py:2419
 msgid "System upgrade confirmation"
 msgstr ""
 
-#: dnfdragora/ui.py:2437
+#: dnfdragora/ui.py:2420
 #, python-format
 msgid ""
 "Are you sure you want to continue with system upgrade to releasever \"%s\"?"
 msgstr ""
 
-#: dnfdragora/ui.py:2454
+#: dnfdragora/ui.py:2437
 msgid "Preparing system upgrade session"
 msgstr ""
 
-#: dnfdragora/ui.py:2461
+#: dnfdragora/ui.py:2444
 msgid "Creating system upgrade transaction"
 msgstr ""
 
-#: dnfdragora/ui.py:2471 dnfdragora/ui.py:2499
+#: dnfdragora/ui.py:2454 dnfdragora/ui.py:2482
 msgid "System upgrade error"
 msgstr ""
 
-#: dnfdragora/ui.py:2473
+#: dnfdragora/ui.py:2456
 #, python-format
 msgid "System upgrade resolve failed:<br>%s"
 msgstr ""
 
-#: dnfdragora/ui.py:2492
+#: dnfdragora/ui.py:2475
 msgid "Scheduling offline system upgrade"
 msgstr ""
 
-#: dnfdragora/ui.py:2501
+#: dnfdragora/ui.py:2484
 #, python-format
 msgid "System upgrade failed: %s"
 msgstr ""
 
-#: dnfdragora/ui.py:2684
+#: dnfdragora/ui.py:2667
 msgid "Unknown transaction error"
 msgstr ""
 
-#: dnfdragora/ui.py:2695
+#: dnfdragora/ui.py:2678
 #, python-format
 msgid "Transaction aborted: %(err)s"
 msgstr ""
 
-#: dnfdragora/ui.py:2700 dnfdragora/ui.py:3550
+#: dnfdragora/ui.py:2683 dnfdragora/ui.py:3533
 #, python-format
 msgid "Error in status %(status)s on %(event)s"
 msgstr ""
 
-#: dnfdragora/ui.py:2728 dnfdragora/ui.py:2748 dnfdragora/ui.py:2763
-#: dnfdragora/ui.py:2778 dnfdragora/ui.py:2792
+#: dnfdragora/ui.py:2711 dnfdragora/ui.py:2731 dnfdragora/ui.py:2746
+#: dnfdragora/ui.py:2761 dnfdragora/ui.py:2775
 msgid "Offline transaction warning"
 msgstr ""
 
-#: dnfdragora/ui.py:2730
+#: dnfdragora/ui.py:2713
 msgid ""
 "Offline transaction was requested, but backend Offline APIs are not "
 "available."
 msgstr ""
 
-#: dnfdragora/ui.py:2750
+#: dnfdragora/ui.py:2733
 #, python-format
 msgid "Offline transaction was requested, but status verification failed: %s"
 msgstr ""
 
-#: dnfdragora/ui.py:2765
+#: dnfdragora/ui.py:2748
 msgid ""
 "Offline transaction was requested, but no pending offline transaction was "
 "detected."
 msgstr ""
 
-#: dnfdragora/ui.py:2780 dnfdragora/ui.py:2794
+#: dnfdragora/ui.py:2763 dnfdragora/ui.py:2777
 #, python-format
 msgid "Offline transaction was created, but setting finish action failed: %s"
 msgstr ""
 
-#: dnfdragora/ui.py:2816
+#: dnfdragora/ui.py:2799
 msgid "Backend busy"
 msgstr ""
 
-#: dnfdragora/ui.py:2818
+#: dnfdragora/ui.py:2801
 msgid ""
 "The backend is busy processing the transaction. The operation will continue "
 "and progress events will still be tracked."
 msgstr ""
 
-#: dnfdragora/ui.py:2854
+#: dnfdragora/ui.py:2837
 #, python-format
 msgid "Unknown action %(action)s on %(name)s"
 msgstr ""
 
-#: dnfdragora/ui.py:2886
+#: dnfdragora/ui.py:2869
 msgid "Transaction verification"
 msgstr ""
 
-#: dnfdragora/ui.py:2942
+#: dnfdragora/ui.py:2925
 #, python-format
 msgid "Transaction for package <%(nevra)s> started"
 msgstr ""
 
-#: dnfdragora/ui.py:2961
+#: dnfdragora/ui.py:2944
 #, python-format
 msgid "Transaction for package <%(nevra)s> in progress"
 msgstr ""
 
-#: dnfdragora/ui.py:3000
+#: dnfdragora/ui.py:2983
 #, python-format
 msgid "Transaction in progress: <%(nevra)s> starts"
 msgstr ""
 
-#: dnfdragora/ui.py:3019 dnfdragora/ui.py:3040
+#: dnfdragora/ui.py:3002 dnfdragora/ui.py:3023
 msgid "Preparation of transaction"
 msgstr ""
 
-#: dnfdragora/ui.py:3080
+#: dnfdragora/ui.py:3063
 #, python-format
 msgid "Scriptlet <%(nevra)s> started"
 msgstr ""
 
-#: dnfdragora/ui.py:3169
+#: dnfdragora/ui.py:3152
 msgid "Unknown"
 msgstr ""
 
-#: dnfdragora/ui.py:3201
+#: dnfdragora/ui.py:3184
 #, python-format
 msgid "Start downloading [%(count_files)d] - file %(id)s - %(description)s ..."
 msgstr ""
 
-#: dnfdragora/ui.py:3238
+#: dnfdragora/ui.py:3221
 #, python-format
 msgid "Downloading file %(id)s - %(description)s in progress"
 msgstr ""
 
-#: dnfdragora/ui.py:3341
+#: dnfdragora/ui.py:3324
 msgid "Caching updates"
 msgstr ""
 
-#: dnfdragora/ui.py:3344
+#: dnfdragora/ui.py:3327
 msgid "Caching installed"
 msgstr ""
 
-#: dnfdragora/ui.py:3348
+#: dnfdragora/ui.py:3331
 msgid "Caching available"
 msgstr ""
 
-#: dnfdragora/ui.py:3403
+#: dnfdragora/ui.py:3386
 msgid "Creating packages cache"
 msgstr ""
 
-#: dnfdragora/ui.py:3424
+#: dnfdragora/ui.py:3407
 msgid "Transaction with warnings"
 msgstr ""
 
-#: dnfdragora/ui.py:3468 dnfdragora/ui.py:3517
+#: dnfdragora/ui.py:3451 dnfdragora/ui.py:3500
 msgid "Build Transaction error"
 msgstr ""
 
-#: dnfdragora/ui.py:3510
+#: dnfdragora/ui.py:3493
 msgid "Applying changes to the system"
 msgstr ""
 
-#: dnfdragora/ui.py:3746
+#: dnfdragora/ui.py:3729
 msgid "Search error using regular expression"
 msgstr ""
 
-#: dnfdragora/updater.py:151 dnfdragora/updater.py:496
-#: dnfdragora/updater.py:498
+#: dnfdragora/updater.py:151 dnfdragora/updater.py:497
+#: dnfdragora/updater.py:499
 msgid "Update"
 msgstr ""
 
@@ -3520,52 +3528,52 @@ msgstr ""
 msgid "Check for updates"
 msgstr ""
 
-#: dnfdragora/updater.py:163 dnfdragora/updater.py:787
+#: dnfdragora/updater.py:164 dnfdragora/updater.py:788
 msgid "Exit"
 msgstr ""
 
-#: dnfdragora/updater.py:189
+#: dnfdragora/updater.py:190
 msgid ""
 "Error connecting to dnfdaemon service.\n"
 "Please check that dnfdaemon is installed and running and try again."
 msgstr ""
 
-#: dnfdragora/updater.py:191
+#: dnfdragora/updater.py:192
 msgid "dnfdragora-updater failure"
 msgstr ""
 
-#: dnfdragora/updater.py:584
+#: dnfdragora/updater.py:585
 #, python-format
 msgid "%d updates available"
 msgstr ""
 
-#: dnfdragora/updater.py:597
+#: dnfdragora/updater.py:598
 #, python-format
 msgid "%s - %d updates available."
 msgstr ""
 
-#: dnfdragora/updater.py:607
+#: dnfdragora/updater.py:608
 msgid "No updates available"
 msgstr ""
 
-#: dnfdragora/updater.py:752
+#: dnfdragora/updater.py:753
 msgid "Extra plugins"
 msgstr ""
 
-#: dnfdragora/updater.py:836
+#: dnfdragora/updater.py:849
 #, python-format
 msgid "Error running plugin: %s"
 msgstr ""
 
-#: dnfdragora/updater.py:1049
+#: dnfdragora/updater.py:1077
 msgid "Error launching dnfdragora dialog"
 msgstr ""
 
-#: dnfdragora/updater.py:1051
+#: dnfdragora/updater.py:1079
 msgid "Running dnfdragora failure"
 msgstr ""
 
-#: dnfdragora/updater.py:1136 dnfdragora/updater.py:1270
+#: dnfdragora/updater.py:1173 dnfdragora/updater.py:1307
 #, python-format
 msgid "Exception caught: [%s]"
 msgstr ""
