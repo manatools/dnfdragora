@@ -7,6 +7,8 @@
 - Allow to launch a plugin external dialog one at the time (needs python-manatools >= 0.99.6)
 - Activated dnfdragora from dnfdragora-updater to avoid it starts in foreground
 - Fixed issue #284 "Enter key actions."
+- Added runtime information into AboutDialog (python-manatools version and used backend)
+- Used new python-manatools API to get screenSize() (needs python-manatools >= 0.99.6)
 
 2026-12-05 v. 2.99.7
 --------------------
