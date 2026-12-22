@@ -15,6 +15,7 @@ import sys
 import platform
 import datetime
 import re
+from importlib import metadata
 from functools import cmp_to_key
 import manatools.aui.yui as MUI
 
@@ -47,6 +48,19 @@ from dnfdragora import const
 import gettext
 import logging
 logger = logging.getLogger('dnfdragora.ui')
+
+def _python_manatools_version():
+  try:
+    return metadata.version("python-manatools")
+  except metadata.PackageNotFoundError:
+    return "source checkout"
+
+def _runtime_about_information():
+  return "<h3>%s</h3>" % _("Runtime") + \
+         "<ul>" \
+         "<li><b>python-manatools:</b> %s</li>" % _python_manatools_version() + \
+         "<li><b>%s</b> %s</li>" % (_("User interface backend:"), MUI.YUI.backend_name()) + \
+         "</ul>"
 
 class UIError(Exception):
   'Raise an Error from UI'
@@ -368,7 +382,7 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
                           "<ul>" \
                           "<li><b>dnfdragora:</b> <a href='https://github.com/manatools/dnfdragora/issues'>https://github.com/manatools/dnfdragora/issues</a></li>" \
                           "<li><b>python-manatools:</b> <a href='https://github.com/manatools/python-manatools/issues'>https://github.com/manatools/python-manatools/issues</a></li>" \
-                          "</ul>"                
+                          "</ul>" + _runtime_about_information()
 
 #
 
@@ -594,37 +608,6 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
             view.get('main_window_size'), available_screen)
         return size or self._MAIN_WINDOW_DEFAULT_SIZE
 
-    def _available_screen_size(self):
-        """Return the available primary screen size when the backend exposes it."""
-        try:
-            backend = MUI.YUI.backend()
-            ui = MUI.YUI.ui()
-            backend_name = getattr(backend, 'value', backend)
-
-            if backend_name == 'qt':
-                qapp = getattr(ui, '_qapp', None)
-                screen = qapp.primaryScreen() if qapp is not None else None
-                if screen is not None:
-                    geometry = screen.availableGeometry()
-                    return int(geometry.width()), int(geometry.height())
-
-            if backend_name == 'gtk':
-                from gi.repository import Gdk
-                display = Gdk.Display.get_default()
-                monitors = display.get_monitors() if display is not None else None
-                if monitors is not None and monitors.get_n_items() > 0:
-                    monitor = monitors.get_item(0)
-                    geometry = monitor.get_geometry()
-                    return int(geometry.width), int(geometry.height)
-
-            if backend_name in ('ncurses', 'web'):
-                return None
-        except Exception:
-            logger.warning(
-                "Unable to determine available screen size; using the absolute size cap",
-                exc_info=True)
-        return None
-
     def _setupUI(self) :
         '''
             setup main dialog
@@ -643,7 +626,8 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
         ### MAIN DIALOG ###
         self.dialog = self.factory.createMainDialog()
 
-        available_screen = self._available_screen_size()
+        available_screen = MUI.YUI.ui().screenSize()
+        logger.debug("Available screen size: %s", available_screen)
         window_size = self._initial_main_window_size(available_screen)
         view_preferences = self.config.userPreferences.get('view')
         saved_size = (
@@ -1845,7 +1829,7 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
                 'height': self.dialog.height(),
             }
             safe_size = self._validate_main_window_size(
-                saved_size, self._available_screen_size())
+                saved_size, MUI.YUI.ui().screenSize())
             if safe_size is None:
                 logger.warning(
                     "Not saving invalid main window size: %r", saved_size)
@@ -2177,7 +2161,7 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
           hd = helpdialog.HelpDialog(info)
           hd.run()
         elif item == self.helpMenu['about']:
-          common.AboutDialog(dialog_mode=common.AboutDialogMode.TABBED, size=(320, 240))
+          common.AboutDialog(dialog_mode=common.AboutDialogMode.TABBED, size=(640, 300))
         elif item in self._plugin_menu_items:
           plugin = self._plugin_menu_items[item]
           self._run_plugin_dialog(plugin)

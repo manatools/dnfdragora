@@ -10,7 +10,19 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
+import dnfdragora.ui as ui_module
 from dnfdragora.ui import mainGui
+
+
+def test_runtime_about_information_includes_framework_version_and_backend(monkeypatch):
+    monkeypatch.setattr(ui_module, '_', lambda text: text, raising=False)
+    monkeypatch.setattr(ui_module, '_python_manatools_version', lambda: '0.99.6')
+    monkeypatch.setattr(ui_module.MUI.YUI, 'backend_name', lambda: 'qt')
+
+    information = ui_module._runtime_about_information()
+
+    assert '<b>python-manatools:</b> 0.99.6' in information
+    assert '<b>AUI backend:</b> qt' in information
 
 
 class FakeConfig:
@@ -30,7 +42,6 @@ def make_main_gui(preferences, width=1200, height=800):
     gui.newest_only = False
     gui._filterNameSelected = lambda: 'all'
     gui._viewNameSelected = lambda: 'groups'
-    gui._available_screen_size = lambda: (1920, 1080)
     return gui
 
 
@@ -40,9 +51,12 @@ def test_first_run_uses_default_size():
     assert gui._initial_main_window_size() == gui._MAIN_WINDOW_DEFAULT_SIZE
 
 
-def test_size_saved_on_exit_and_restored():
+def test_size_saved_on_exit_and_restored(monkeypatch):
     preferences = {'settings': {}}
     gui = make_main_gui(preferences)
+    monkeypatch.setattr(
+        ui_module.MUI.YUI, 'ui',
+        lambda: SimpleNamespace(screenSize=lambda: (1920, 1080)))
 
     gui.saveUserPreference(save_window_size=True)
 
