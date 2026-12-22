@@ -6,6 +6,7 @@
   The weight is now 30.
 - Allow to launch a plugin external dialog one at the time (needs python-manatools >= 0.99.6)
 - Activated dnfdragora from dnfdragora-updater to avoid it starts in foreground
+- Fixed issue #284 "Enter key actions."
 
 2026-12-05 v. 2.99.7
 --------------------
