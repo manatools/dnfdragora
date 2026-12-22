@@ -2493,6 +2493,8 @@ class SearchDialog(basedialog.BaseDialog):
     self.factory.createHStretch(hbox_btns)
     self._search_button = self.factory.createIconButton(
       hbox_btns, 'edit-find', _("&Search"))
+    # default action is search
+    self._search_button.setDefault(True)
     self._search_button.setHelpText(_("Run the search and show matching packages."))
     self._clear_button = self.factory.createIconButton(
       hbox_btns, 'edit-clear', _("&Clear"))
