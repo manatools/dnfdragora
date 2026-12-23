@@ -17,12 +17,13 @@ from dnfdragora.ui import mainGui
 def test_runtime_about_information_includes_framework_version_and_backend(monkeypatch):
     monkeypatch.setattr(ui_module, '_', lambda text: text, raising=False)
     monkeypatch.setattr(ui_module, '_python_manatools_version', lambda: '0.99.6')
-    monkeypatch.setattr(ui_module.MUI.YUI, 'backend_name', lambda: 'qt')
+    monkeypatch.setattr(
+        ui_module.MUI.YUI, 'backend_name', lambda: 'qt', raising=False)
 
     information = ui_module._runtime_about_information()
 
     assert '<b>python-manatools:</b> 0.99.6' in information
-    assert '<b>AUI backend:</b> qt' in information
+    assert '<b>User interface backend:</b> qt' in information
 
 
 class FakeConfig:
