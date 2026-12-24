@@ -3345,11 +3345,11 @@ msgstr "Ha fallat desar el registre: %(err)s"
 
 #: dnfdragora/ui.py:59
 msgid "Runtime"
-msgstr ""
+msgstr "Versió d'execució"
 
 #: dnfdragora/ui.py:62
 msgid "User interface backend:"
-msgstr ""
+msgstr "Aplicació de fons de la interfície d'usuari:"
 
 #: dnfdragora/ui.py:255
 msgid "No transaction found"
