@@ -8,9 +8,9 @@
 # Geiger David <david.david@mageialinux-online.org>, 2020
 # Dennis Holierhoek <dennis.hh@hotmail.com>, 2020
 # dragnadh, 2026
-# Marja van Waes, 2026
 # Marcel Pol <marcel@timelord.nl>, 2026
 # Yuri Chornoivan <yurchor@ukr.net>, 2026
+# Marja van Waes, 2026
 # Marc Laan, 2026
 #
 #, fuzzy
@@ -3350,11 +3350,11 @@ msgstr "Het opslaan van het logboek is mislukt: %(err)s"
 
 #: dnfdragora/ui.py:59
 msgid "Runtime"
-msgstr ""
+msgstr "Runtime"
 
 #: dnfdragora/ui.py:62
 msgid "User interface backend:"
-msgstr ""
+msgstr "Backend gebruikersomgeving."
 
 #: dnfdragora/ui.py:255
 msgid "No transaction found"
