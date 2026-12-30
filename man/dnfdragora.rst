@@ -57,6 +57,10 @@ using Qt (PySide6), GTK 4, or ncurses interfaces.
 ``--qt``
     Start using the manatools.aui Qt (PySide6) backend.
 
+``--fullscreen, --full-screen``
+    Open the GTK or Qt main window full-screen; press F11 to toggle it.
+    The terminal or browser controls full-screen mode for ncurses and web.
+
 ``--update-only``
     Show updates dialog only.
 

@@ -9,6 +9,7 @@
 - Fixed issue #284 "Enter key actions."
 - Added runtime information into AboutDialog (python-manatools version and used backend)
 - Used new python-manatools API to get screenSize() (needs python-manatools >= 0.99.6)
+- Managed full screen mode (requires python-manatools >= 0.99.6)
 
 2026-12-05 v. 2.99.7
 --------------------

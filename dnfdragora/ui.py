@@ -1824,6 +1824,8 @@ class mainGui(dnfdragora.basedragora.BaseDragora):
     def _save_main_window_size(self):
         """Collect and validate the current main window size."""
         try:
+            if getattr(MUI.YUI.app(), 'fullScreen', lambda: False)():
+                return
             saved_size = {
                 'width': self.dialog.width(),
                 'height': self.dialog.height(),

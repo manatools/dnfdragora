@@ -58,6 +58,9 @@ def test_size_saved_on_exit_and_restored(monkeypatch):
     monkeypatch.setattr(
         ui_module.MUI.YUI, 'ui',
         lambda: SimpleNamespace(screenSize=lambda: (1920, 1080)))
+    monkeypatch.setattr(
+        ui_module.MUI.YUI, 'app',
+        lambda: SimpleNamespace(fullScreen=lambda: False))
 
     gui.saveUserPreference(save_window_size=True)
 
@@ -66,6 +69,20 @@ def test_size_saved_on_exit_and_restored(monkeypatch):
         'height': 800,
     }
     assert gui._initial_main_window_size((1920, 1080)) == (1200, 800)
+    assert gui.config.saved == 1
+
+
+def test_full_screen_exit_preserves_saved_window_size(monkeypatch):
+    saved_size = {'width': 1100, 'height': 750}
+    preferences = {'settings': {}, 'view': {'main_window_size': saved_size}}
+    gui = make_main_gui(preferences, width=1920, height=1080)
+    monkeypatch.setattr(
+        ui_module.MUI.YUI, 'app',
+        lambda: SimpleNamespace(fullScreen=lambda: True))
+
+    gui.saveUserPreference(save_window_size=True)
+
+    assert preferences['view']['main_window_size'] == saved_size
     assert gui.config.saved == 1
 
 
