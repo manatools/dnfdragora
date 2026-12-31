@@ -1,0 +1,34 @@
+#compdef dnfdragora dnfdragora-updater
+
+# These completions are static and use shell file completion only. They never
+# invoke dnfdragora, DNF, or a command derived from the current input.
+
+_dnfdragora() {
+    local command_name=${words[1]##*/}
+
+    if [[ $command_name == dnfdragora-updater ]]; then
+        _arguments \
+            '(-h --help)'{-h,--help}'[Show help message and exit]' \
+            '--icon-path[Set path for application icons]::icon directory:_files -/' \
+            '--locales-dir[Set directory containing localization strings]::locale directory:_files -/'
+    else
+        _arguments \
+            '(-h --help)'{-h,--help}'[Show help message and exit]' \
+            '(--gtk --ncurses --qt)--gtk[Use the GTK backend]' \
+            '(--gtk --ncurses --qt)--ncurses[Use the ncurses backend]' \
+            '(--gtk --ncurses --qt)--qt[Use the Qt backend]' \
+            '(--fullscreen)--full-screen[Use full-screen dialogs]' \
+            '(--full-screen)--fullscreen[Use full-screen dialogs]' \
+            '--group-icons-path[Set path for group icons]::icon directory:_files -/' \
+            '--images-path[Set path for application images]::image directory:_files -/' \
+            '--locales-dir[Set directory containing localization strings]::locale directory:_files -/' \
+            '--install[Install local RPM packages]:RPM package:_files -g "*.rpm"' \
+            '--show[Search for and show a package by name]:package name:' \
+            '--remove[Remove packages]:package name:' \
+            '--update-only[Show the updates-only dialog]' \
+            '--version[Show application version and exit]' \
+            '--exit[Ask the DNF daemon to exit]'
+    fi
+}
+
+_dnfdragora "$@"

@@ -1,0 +1,53 @@
+# Bash completion for dnfdragora and dnfdragora-updater.
+# This file only inspects shell completion words; it never runs the target
+# program, DNF, or a command derived from user input.
+
+_dnfdragora() {
+    local cur prev prev2 command_name options candidate
+
+    COMPREPLY=()
+    cur=${COMP_WORDS[COMP_CWORD]-}
+    prev=${COMP_WORDS[COMP_CWORD-1]-}
+    prev2=${COMP_WORDS[COMP_CWORD-2]-}
+    command_name=${1##*/}
+
+    # Bash may split an option=value word at COMP_WORDBREAKS' "=" character.
+    if [[ $cur == =* ]]; then
+        cur=${cur#=}
+        prev=${COMP_WORDS[COMP_CWORD-1]-}
+    fi
+    if [[ $prev == = ]]; then
+        prev=$prev2
+    fi
+
+    if [[ $command_name == dnfdragora-updater ]]; then
+        options='--help --icon-path --locales-dir'
+    else
+        options='--help --gtk --ncurses --qt --fullscreen --full-screen --group-icons-path --images-path --locales-dir --install --show --remove --update-only --version --exit'
+    fi
+
+    case $prev in
+        --group-icons-path|--images-path|--locales-dir|--icon-path)
+            compopt -o filenames 2>/dev/null || :
+            mapfile -t COMPREPLY < <(compgen -d -- "$cur")
+            return 0
+            ;;
+        --install)
+            compopt -o filenames 2>/dev/null || :
+            while IFS= read -r candidate; do
+                [[ -f $candidate && $candidate == *.rpm ]] && COMPREPLY+=("$candidate")
+            done < <(compgen -f -- "$cur")
+            return 0
+            ;;
+        --show|--remove)
+            # Package names are not queried from DNF during completion.
+            return 0
+            ;;
+    esac
+
+    if [[ $cur == -* ]]; then
+        mapfile -t COMPREPLY < <(compgen -W "$options" -- "$cur")
+    fi
+}
+
+complete -F _dnfdragora dnfdragora dnfdragora-updater

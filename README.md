@@ -51,6 +51,64 @@ Example with ncurses:
     * dnfdragora:     `dnf install dnfdragora`     (installs all needed for use on terminal)
     * dnfdragora-gui: `dnf install dnfdragora-gui` (installs all needed for use in desktop environment)
 
+### Shell completion
+
+The source install installs completion data for both `dnfdragora` and
+`dnfdragora-updater`:
+
+* Bash: `${CMAKE_INSTALL_PREFIX}/share/bash-completion/completions/dnfdragora`
+* Zsh: `${CMAKE_INSTALL_PREFIX}/share/zsh/site-functions/_dnfdragora`
+
+For a manual system-wide install on a typical Linux distribution:
+
+```sh
+sudo install -Dm644 completions/bash/dnfdragora \
+    /usr/share/bash-completion/completions/dnfdragora
+sudo install -Dm644 completions/zsh/_dnfdragora \
+    /usr/share/zsh/site-functions/_dnfdragora
+```
+
+For Bash, install and enable the distribution's `bash-completion` package,
+then start a new shell (or source the completion file in the current shell):
+
+```sh
+source /usr/share/bash-completion/completions/dnfdragora
+```
+
+For Zsh, make sure the site-functions directory is in `fpath` before
+initializing completion, then start a new shell or run:
+
+```zsh
+autoload -Uz compinit
+compinit
+```
+
+The completion files suggest supported options and complete directory
+arguments. `--install` offers local `.rpm` files; package names are not queried
+from DNF, so completion stays responsive and works without a running DNF
+daemon or network access. Packagers should install both files at the locations
+above (CMake does this automatically) and may split them into optional
+`bash-completion` and Zsh completion packages. No RPM specfile is maintained in
+this repository.
+
+Try `dnfdragora --f<Tab>` to complete `--fullscreen`/`--full-screen`, or
+`dnfdragora-updater --i<Tab>` to complete `--icon-path`. After `--images-path`,
+directory names are suggested; after `--install`, local `.rpm` files are
+suggested.
+
+If Bash does not offer completions, check that `bash-completion` is installed
+and enabled, then source the completion file or open a new shell. In Zsh,
+confirm the site-functions directory is in `fpath` before `compinit`; rerun
+`compinit` after installing the file.
+
+For security, the current word is treated only as quoted data and is never
+evaluated or used to build a command. Neither completion calls `dnf`,
+`dnfdragora`, or privileged commands, and neither queries package databases.
+Directory/file completion is delegated to the shell using the typed prefix;
+the matched paths are not opened or executed. The `.rpm` filter is a fixed
+pattern, not a pattern built from user input. Argument quoting and native
+completion escaping preserve spaces and shell metacharacters in candidates.
+
 ### From sources:
 * Packages needed to build:
     * cmake >= 3.4.0
