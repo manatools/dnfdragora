@@ -10,6 +10,7 @@
 - Added runtime information into AboutDialog (python-manatools version and used backend)
 - Used new python-manatools API to get screenSize() (needs python-manatools >= 0.99.6)
 - Managed full screen mode (requires python-manatools >= 0.99.6)
+- Added bash and zsh completions. Fixes issue #285
 
 2026-12-05 v. 2.99.7
 --------------------
