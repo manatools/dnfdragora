@@ -131,7 +131,7 @@ completion escaping preserve spaces and shell metacharacters in candidates.
     * optional: gettext        (for locales)
     * optional: python3-sphinx (for manpages)
 * Setup your virtual environment
-    * `cd $DNFDRAGORA_PROJ_DIR`                          — DNFDRAGORA_PROJ_DIR is the dnfdragora project directory
+    * `cd $DNFDRAGORA_PROJ_DIR`                          — DNFDRAGORA_PROJ_DIR must be set to the dnfdragora project directory
     * `virtualenv --system-site-packages venv`           — create virtual environment under venv directory
     * `. venv/bin/activate`                              — activate virtual environment
     * `pip install python-manatools`                     — install python-manatools (or install from sources)
@@ -145,6 +145,25 @@ completion escaping preserve spaces and shell metacharacters in candidates.
 * Run `dnfdragora` inside the virtual environment:
     * `--locales-dir`  — test localization locally
     * `--images-path`  — local icons and images (set to `$DNFDRAGORA_PROJ_DIR/venv/share/dnfdragora/images/`)
+
+#### From sources to test with last python-manatools git code
+
+* Suppose to run your dnfdragora tests into $HOME/test-manatools
+```
+mkdir -p $HOME/test-manatools
+cd $HOME/test-manatools
+virtualenv --system-site-packages venv
+. $HOME/test-manatools/venv/bin/activate #so you can run it from everywhere
+git clone https://github.com/manatools/python-manatools.git
+git clone https://github.com/manatools/dnfdragora.git
+cd $HOME/test-manatools/python-manatools
+pip install -e .
+cd $HOME/test-manatools/dnfdragora
+mkdir -p build
+cd build
+cmake -DCMAKE_INSTALL_PREFIX=$HOME/test-manatools/venv/ -DCMAKE_INSTALL_FULL_SYSCONFDIR=$HOME/test-manatools/venv/etc/ .. #.. is needed here
+make install
+```
 
 ## CONTRIBUTE
 
