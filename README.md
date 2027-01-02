@@ -1,5 +1,6 @@
-# dnfdragora 
-![logo](https://raw.githubusercontent.com/manatools/dnfdragora/master/share/images/64x64/dnfdragora-logo.png "dnfdragora") dnfdragora is a [DNF](http://dnf.readthedocs.io/en/latest/) frontend, based on rpmdragora from Mageia (originally rpmdrake) Perl code.
+<h1><img src="share/images/dnfdragora-logo.png" alt="dnfdragora logo" width="64" height="64"> dnfdragora</h1>
+
+dnfdragora is a [DNF](http://dnf.readthedocs.io/en/latest/) frontend, based on rpmdragora from Mageia (originally rpmdrake) Perl code.
 
 dnfdragora is written in Python 3 and uses [manatools.aui](https://github.com/manatools/python-manatools), the widget abstraction layer from python-manatools, so that it can be run using Qt (PySide6), GTK 4, or ncurses interfaces.
 
